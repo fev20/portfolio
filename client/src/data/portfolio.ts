@@ -200,15 +200,15 @@ export const projects = [
     links: { github: "", report: "" },
     color: "#A855F7",
     files: [
-      {name: "withdrawn-item-022(세쿠리티 소속 멘토들만 확인 가능한 자료입니다.)", url: "/files/withdrawn-item-031", protection: "sekurity"},
-      {name: "withdrawn-item-023(세쿠리티 소속 멘토들만 확인 가능한 자료입니다.)", url: "/files/withdrawn-item-032", protection: "sekurity"},
-      {name: "withdrawn-item-024(세쿠리티 소속 멘토들만 확인 가능한 자료입니다.)", url: "/files/withdrawn-item-033", protection: "sekurity"},
-      {name: "withdrawn-item-025(세쿠리티 소속 멘토들만 확인 가능한 자료입니다.)", url: "/files/withdrawn-item-034", protection: "sekurity"},
-      {name: "withdrawn-item-026(세쿠리티 소속 멘토들만 확인 가능한 자료입니다.)", url: "/files/withdrawn-item-035", protection: "sekurity"},
-      {name: "withdrawn-item-027(세쿠리티 소속 멘토들만 확인 가능한 자료입니다.)", url: "/files/withdrawn-item-036", protection: "sekurity"},
-      {name: "withdrawn-item-028(세쿠리티 소속 멘토들만 확인 가능한 자료입니다.)", url: "/files/withdrawn-item-037", protection: "sekurity"},
-      {name: "withdrawn-item-029(세쿠리티 소속 멘토들만 확인 가능한 자료입니다.)", url: "/files/withdrawn-item-038", protection: "sekurity"},
-      {name: "withdrawn-item-030(세쿠리티 소속 멘토들만 확인 가능한 자료입니다.)", url: "/files/withdrawn-item-039", protection: "sekurity"}
+      {name: "withdrawn-item-022", url: "/files/withdrawn-item-031", protection: "sekurity"},
+      {name: "withdrawn-item-023", url: "/files/withdrawn-item-032", protection: "sekurity"},
+      {name: "withdrawn-item-024", url: "/files/withdrawn-item-033", protection: "sekurity"},
+      {name: "withdrawn-item-025", url: "/files/withdrawn-item-034", protection: "sekurity"},
+      {name: "withdrawn-item-026", url: "/files/withdrawn-item-035", protection: "sekurity"},
+      {name: "withdrawn-item-027", url: "/files/withdrawn-item-036", protection: "sekurity"},
+      {name: "withdrawn-item-028", url: "/files/withdrawn-item-037", protection: "sekurity"},
+      {name: "withdrawn-item-029", url: "/files/withdrawn-item-038", protection: "sekurity"},
+      {name: "withdrawn-item-030", url: "/files/withdrawn-item-039", protection: "sekurity"}
     ],
   },
   {
