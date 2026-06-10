@@ -482,6 +482,7 @@ export const certifications = [
     issuer: "국가공인",
     icon: "award",
     pdfFile: "",
+    image: "",
   },
   {
     type: "cert",
@@ -490,6 +491,7 @@ export const certifications = [
     issuer: "Microsoft 국제공인",
     icon: "award",
     pdfFile: "",
+    image: "",
   },
   {
     type: "cert",
@@ -498,6 +500,7 @@ export const certifications = [
     issuer: "Microsoft 국제공인",
     icon: "award",
     pdfFile: "",
+    image: "",
   },
 ];
 
