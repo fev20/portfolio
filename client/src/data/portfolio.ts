@@ -103,7 +103,7 @@ export const projects = [
     links: { github: "", report: "" },
     color: "#64ffda",
     files: [
-      {name: "보안 스터디 CORS 분석 보고서", url: "/files/CORS_Misconfiguration.docx", protection: false}
+      {name: "보안 스터디 CORS 분석 보고서", url: "/files/withdrawn-item-001", protection: false}
     ],
   },
   {
@@ -117,7 +117,7 @@ export const projects = [
     tags: ["ATM Skimming", "Hardware Security", "Security Research"],
     links: { github: "", report: "" },
     color: "#64ffda",
-    files: [{name: "보안 스터디 ATM Skimming 분석 보고서", url: "/files/ATM_Skimming.docx", protection: false}],
+    files: [{name: "보안 스터디 ATM Skimming 분석 보고서", url: "/files/ATM_Skimming.pdf", protection: false}],
   },
   {
     id: "crypto-contest",
@@ -200,15 +200,15 @@ export const projects = [
     links: { github: "", report: "" },
     color: "#A855F7",
     files: [
-      {name: "withdrawn-item-022(세쿠리티 소속 멘토들만 확인 가능한 자료입니다.)", url: "/files/seKUrity1.docx", protection: "sekurity"},
-      {name: "withdrawn-item-023(세쿠리티 소속 멘토들만 확인 가능한 자료입니다.)", url: "/files/seKUrity2.docx", protection: "sekurity"},
-      {name: "withdrawn-item-024(세쿠리티 소속 멘토들만 확인 가능한 자료입니다.)", url: "/files/seKUrity3.docx", protection: "sekurity"},
-      {name: "withdrawn-item-025(세쿠리티 소속 멘토들만 확인 가능한 자료입니다.)", url: "/files/seKUrity4.docx", protection: "sekurity"},
-      {name: "withdrawn-item-026(세쿠리티 소속 멘토들만 확인 가능한 자료입니다.)", url: "/files/seKUrity5.docx", protection: "sekurity"},
-      {name: "withdrawn-item-027(세쿠리티 소속 멘토들만 확인 가능한 자료입니다.)", url: "/files/seKUrity6.docx", protection: "sekurity"},
-      {name: "withdrawn-item-028(세쿠리티 소속 멘토들만 확인 가능한 자료입니다.)", url: "/files/seKUrity7.docx", protection: "sekurity"},
-      {name: "withdrawn-item-029(세쿠리티 소속 멘토들만 확인 가능한 자료입니다.)", url: "/files/seKUrity8.docx", protection: "sekurity"},
-      {name: "withdrawn-item-030(세쿠리티 소속 멘토들만 확인 가능한 자료입니다.)", url: "/files/seKUrity9.docx", protection: "sekurity"}
+      {name: "withdrawn-item-022(세쿠리티 소속 멘토들만 확인 가능한 자료입니다.)", url: "/files/withdrawn-item-031", protection: "sekurity"},
+      {name: "withdrawn-item-023(세쿠리티 소속 멘토들만 확인 가능한 자료입니다.)", url: "/files/withdrawn-item-032", protection: "sekurity"},
+      {name: "withdrawn-item-024(세쿠리티 소속 멘토들만 확인 가능한 자료입니다.)", url: "/files/withdrawn-item-033", protection: "sekurity"},
+      {name: "withdrawn-item-025(세쿠리티 소속 멘토들만 확인 가능한 자료입니다.)", url: "/files/withdrawn-item-034", protection: "sekurity"},
+      {name: "withdrawn-item-026(세쿠리티 소속 멘토들만 확인 가능한 자료입니다.)", url: "/files/withdrawn-item-035", protection: "sekurity"},
+      {name: "withdrawn-item-027(세쿠리티 소속 멘토들만 확인 가능한 자료입니다.)", url: "/files/withdrawn-item-036", protection: "sekurity"},
+      {name: "withdrawn-item-028(세쿠리티 소속 멘토들만 확인 가능한 자료입니다.)", url: "/files/withdrawn-item-037", protection: "sekurity"},
+      {name: "withdrawn-item-029(세쿠리티 소속 멘토들만 확인 가능한 자료입니다.)", url: "/files/withdrawn-item-038", protection: "sekurity"},
+      {name: "withdrawn-item-030(세쿠리티 소속 멘토들만 확인 가능한 자료입니다.)", url: "/files/withdrawn-item-039", protection: "sekurity"}
     ],
   },
   {
