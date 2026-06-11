@@ -1,28 +1,15 @@
 import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
 
-const JWT_SECRET = process.env.JWT_SECRET!;
-if (!JWT_SECRET || JWT_SECRET.length < 32) throw new Error("A signing key must be provided.");
+const JWT_SECRET = process.env.JWT_SECRET;
+if (!JWT_SECRET) {
+  throw new Error("JWT_SECRET 환경변수가 설정되지 않았습니다");
+}
 
 const USERS = [
-  {
-    id: "admin",
-    username: "admin",
-    passwordHash: process.env.ADMIN_PASSWORD_HASH || "",
-    role: "admin",
-  },
-  {
-    id: "sekurity",
-    username: "sekurity",
-    passwordHash: process.env.SEKURITY_PASSWORD_HASH || "",
-    role: "sekurity",
-  },
-  {
-    id: "whs",
-    username: "whs",
-    passwordHash: process.env.WHS_PASSWORD_HASH || "",
-    role: "whs",
-  },
+  { id: "admin", username: "admin", passwordHash: process.env.ADMIN_PASSWORD_HASH!, role: "admin" },
+  { id: "sekurity", username: "sekurity", passwordHash: process.env.SEKURITY_PASSWORD_HASH!, role: "sekurity" },
+  { id: "whs", username: "whs", passwordHash: process.env.WHS_PASSWORD_HASH!, role: "whs" },
 ];
 
 export type UserRole = "admin" | "sekurity" | "whs";
@@ -38,7 +25,7 @@ export const loginUser = (
   password: string
 ): { token: string; role: UserRole } | null => {
   const user = USERS.find((u) => u.username === username);
-  if (!user || !user.passwordHash) return null;
+  if (!user) return null;
 
   const valid = bcrypt.compareSync(password, user.passwordHash);
   if (!valid) return null;
