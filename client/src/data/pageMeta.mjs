@@ -17,13 +17,13 @@ const dictionaries = {
     ],
     [
       "tools/",
-      "실습 도구 | miel",
-      "펌웨어, 코드 지도, RISC-V와 논문 재현을 브라우저에서 직접 살펴보세요.",
+      "AI in Practice | miel",
+      "AI를 활용해 만든 프로젝트의 목적과 구현 과정, 결과를 살펴보고 브라우저에서 직접 실행해 보세요.",
     ],
     [
       "search/",
       "포트폴리오 검색 | miel",
-      "한국어와 영어로 공개 프로젝트, 실습 도구, 다운로드 자료를 검색하세요.",
+      "한국어와 영어로 공개 프로젝트, AI 활용 작업, 다운로드 자료를 검색하세요.",
     ],
   ],
   en: [
@@ -40,13 +40,13 @@ const dictionaries = {
     ],
     [
       "tools/",
-      "Browser tools | miel",
-      "Explore firmware inspection, a Python code atlas, a RISC-V lab and a cache-policy reproduction.",
+      "AI in Practice | miel",
+      "Explore projects built with AI, their goals, development process and results, and try them in your browser.",
     ],
     [
       "search/",
       "Search the portfolio | miel",
-      "Search public projects, browser tools and downloads in English or Korean.",
+      "Search public projects, AI-assisted work and downloads in English or Korean.",
     ],
   ],
 };

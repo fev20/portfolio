@@ -571,6 +571,9 @@ body:has(.site-bar) {
 .detail-launch {
   margin-top: 1.25rem;
 }
+.detail-body > .detail-launch {
+  margin-bottom: 1.5rem;
+}
 .detail-body section,
 .visitor-sources,
 .visitor-facts {

@@ -93,7 +93,7 @@ export default function EnglishProfile() {
             assisted implementation and what the evidence supports.
           </p>
           <a className="visitor-text-link" href="/en/tools/">
-            Explore tools and demos
+            Explore AI in Practice
             <ArrowRight size={16} />
           </a>
         </div>

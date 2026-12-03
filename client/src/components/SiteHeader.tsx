@@ -23,8 +23,8 @@ export default function SiteHeader({ locale = currentLocale() }: VisitorProps) {
       href: localPage(locale, "/projects/"),
       title: en ? "Projects" : "프로젝트",
     },
-    { href: localPage(locale, "/tools/"), title: en ? "Tools" : "도구" },
     { href: homeSection(locale, "about"), title: en ? "About" : "소개" },
+    { href: localPage(locale, "/tools/"), title: "AI" },
   ];
   useEffect(() => {
     if (!open) return;

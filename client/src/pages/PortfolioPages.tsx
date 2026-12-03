@@ -214,10 +214,10 @@ export function ToolsPage({ locale = currentLocale() }: VisitorProps) {
     { tools } = getCatalog(locale);
   return (
     <main className="site-inner visitor-page">
-      <PageIntro title={en ? "Tools & demos" : "도구와 데모"}>
+      <PageIntro title="AI in Practice">
         {en
-          ? "Open a project to see what it does, how it was built and what you can try in your browser."
-          : "도구가 푸는 문제와 구현 과정을 읽고, 브라우저에서 직접 실행할 수 있습니다."}
+          ? "Explore projects built with AI, how they were developed and what you can try in your browser."
+          : "AI를 활용해 만든 프로젝트의 목적과 구현 과정을 읽고, 브라우저에서 직접 실행할 수 있습니다."}
       </PageIntro>
       <div className="visitor-tools">
         {tools.map(tool => (
@@ -280,7 +280,7 @@ export function SearchPage({ locale = currentLocale() }: VisitorProps) {
   });
   const kinds: Record<string, string> = {
     project: en ? "Projects" : "프로젝트",
-    tool: en ? "Tools" : "도구",
+    tool: "AI",
     download: en ? "Downloads" : "다운로드",
   };
   function updateParameter(key: string, value: string) {
@@ -327,8 +327,8 @@ export function SearchPage({ locale = currentLocale() }: VisitorProps) {
     <main className="site-inner visitor-page">
       <PageIntro title={en ? "Search" : "통합 검색"}>
         {en
-          ? "Find public projects, browser tools and downloadable material."
-          : "공개 프로젝트, 브라우저 도구, 다운로드 자료를 찾아보세요."}
+          ? "Find public projects, AI-assisted work and downloadable material."
+          : "공개 프로젝트, AI 활용 작업, 다운로드 자료를 찾아보세요."}
       </PageIntro>
       <FilterQuery
         value={query}
@@ -472,7 +472,7 @@ export function ToolDetailPage({ id, locale = currentLocale() }: DetailProps) {
   return (
     <main className="site-inner visitor-page visitor-detail">
       <BackLink href={localPage(locale, "/tools/")}>
-        {en ? "All tools" : "전체 도구"}
+        {en ? "Back to AI in Practice" : "AI in Practice로 돌아가기"}
       </BackLink>
       <PageIntro title={tool.title}>{tool.summary}</PageIntro>
       <Tags tags={tool.tags} />

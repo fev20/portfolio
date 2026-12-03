@@ -17,7 +17,7 @@
   if (english) {
     nav.lang = "en";
     nav.setAttribute("aria-label", "Portfolio navigation");
-    back.textContent = "← Back to portfolio tools";
+    back.textContent = "← Back to AI in Practice";
     note.hidden = false;
   }
   const media = matchMedia("(prefers-color-scheme: dark)");
