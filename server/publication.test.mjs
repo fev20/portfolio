@@ -33,12 +33,13 @@ test("ordinary Vite serves the public project projection and denies original sou
   assert.equal(view.status, 200);
   // Use boolean equality so a failing assertion never dumps the authored content.
   assert.ok(view.body.includes(JSON.stringify(expected)), "dev must serve the reviewed projection");
-  for (const route of [
+  for (const [caseIndex, route] of [
     "/src/data/projects.json", "/src/data/projects.json?raw",
+    "/@fs/" + path.join(root, "server/protected-files/absent-fixture.json").replaceAll("\\", "/"),
     "/@fs/" + path.join(root, "server/protected-files/metadata.json").replaceAll("\\", "/"),
-  ]) {
+  ].entries()) {
     const blocked = await http(route);
-    assert.ok([403, 404].includes(blocked.status), "raw authored sources must be unavailable");
+    assert.ok([403, 404].includes(blocked.status), `private-route case ${caseIndex} returned HTTP ${blocked.status}`);
     assert.ok(!blocked.body.includes('"roles":'), "errors must omit the private role table");
   }
 });

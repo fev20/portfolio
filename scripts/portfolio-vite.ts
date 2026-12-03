@@ -35,6 +35,25 @@ export function portfolioConfig(root: string, staticSite: boolean) {
         return { publicDir: release.stage };
       },
       configureServer(server) {
+        // Deny private routes even in a fresh checkout where Vite might serve the SPA fallback.
+        server.middlewares.use((req, res, next) => {
+          const requestPath = (req.url ?? "/").split("?")[0];
+          let pathname: string;
+          try {
+            pathname = path.posix.normalize(decodeURIComponent(requestPath).replaceAll("\\", "/")).toLowerCase();
+          } catch {
+            res.writeHead(400).end();
+            return;
+          }
+          const privateSource = pathname.endsWith("/src/data/projects.json") ||
+            pathname.endsWith("/shared/protected-files.json") ||
+            pathname.split("/").some(part => part === "protected-files" || part === "local-editor");
+          if (privateSource) {
+            res.writeHead(404, { "Cache-Control": "no-store" }).end();
+            return;
+          }
+          next();
+        });
         server.middlewares.use("/search-index.json", async (_req, res, next) => {
           try {
             const {getCatalog} = await server.ssrLoadModule("/src/data/catalog.mjs");
