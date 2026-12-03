@@ -2,6 +2,7 @@ import { useCallback, useRef } from "react";
 import { Film, Play, X } from "lucide-react";
 import type { DemoClip } from "@/data/demos";
 import { resolveDemoSource } from "@/lib/demoMedia";
+import { projectAssetUrl } from "@/lib/projectMedia";
 
 interface DemoInlineVideoProps {
   clip?: DemoClip;
@@ -22,7 +23,7 @@ export default function DemoInlineVideo({
   const source = clip ? resolveDemoSource(clip.sourceType, clip.src) : null;
   const playing = active && source !== null;
   const fileSrc = playing && source?.type === "file" ? source.src : null;
-  const poster = clip?.thumbnail?.trim() || thumbnail?.trim();
+  const poster = projectAssetUrl(clip?.thumbnail) || projectAssetUrl(thumbnail);
 
   const attachVideo = useCallback(
     (video: HTMLVideoElement | null) => {

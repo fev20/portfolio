@@ -47,6 +47,18 @@ try {
   }
   await page.screenshot({ path:join(qa,'desktop-example.png'), fullPage:true });
   const beforeLocal = requests.length;
+  // An ordinary oversized file must stop at the picker boundary, before reading it.
+  await page.evaluate(() => {
+    const file = new File([new Uint8Array(768 * 1024 + 1)], 'large.py');
+    Object.defineProperty(file, 'webkitRelativePath', { value:'sample/large.py' });
+    const transfer = new DataTransfer();
+    transfer.items.add(file);
+    const input = document.getElementById('folder');
+    input.files = transfer.files;
+    input.dispatchEvent(new Event('change'));
+  });
+  await hasText(page.locator('#status'), /768 KiB/);
+  assert.equal(await page.locator('#workspace').getAttribute('aria-busy'), null);
   await page.locator('#folder').setInputFiles(join(root,'tests','fixtures','local-project'));
   await page.getByRole('heading', { name:'local-project', exact:true }).waitFor();
   await hasText(page.locator('#project-title'), /^local-project$/);
@@ -86,7 +98,7 @@ try {
   assert.deepEqual(await context.cookies(), []);
   const localRequests = requests.slice(beforeLocal);
   assert.ok(localRequests.every(req => req.url === url + 'analysis-worker.js' && req.method === 'GET' && req.body === null),
-    JSON.stringify(requests.slice(beforeLocal)));
+    'Local analysis may request only the worker bundle.');
   await page.reload();
   assert.equal(await page.locator('#workspace').isVisible(), false);
   assert.equal(await page.locator('#folder').evaluate(input => input.files.length), 0);
@@ -101,8 +113,8 @@ try {
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth === innerWidth), true);
   assert.equal(await page.locator('#graph').evaluate(node => node.scrollWidth > node.clientWidth), true);
   await page.screenshot({ path:join(qa,'mobile-example.png'), fullPage:true });
-  const allowed = new Set(['','index.html','app.js','analysis-worker.js','styles.css','graph.css','atlas.svg'].map(asset => url + asset));
-  assert.ok(requests.every(req => allowed.has(req.url) && req.method === 'GET' && req.body === null), JSON.stringify(requests));
+  const allowed = new Set(['','index.html','app.js','analysis-worker.js','styles.css','graph.css','atlas.svg','tool-ui/nav.css','tool-ui/nav.js'].map(asset => url + asset));
+  assert.ok(requests.every(req => allowed.has(req.url) && req.method === 'GET' && req.body === null), 'Only expected static assets may be requested.');
   assert.ok(responses.every(res => res.status === 200), JSON.stringify(responses));
   assert.deepEqual(errors, []);
   console.log(`Chromium ${browser.version()}: example (3 paths and pinned line links), folder picker (5 files), search, node/edge evidence, unresolved call, mobile (390px), refresh, and browser storage passed.`);

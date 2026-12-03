@@ -139,13 +139,13 @@ function overview(callsByCaller, functions, entryId, options, path) {
 
 function pathView(functions, entryId, path) {
   const vertices = [makeFunctionVertex(functions.get(entryId), 0)];
-  const edges = path.map((call, index) => {
+  const edges = path.slice(0, MAX_CALLS).map((call, index) => {
     const source = vertices[index];
     const target = makeFunctionVertex(functions.get(call.to), index + 1);
     vertices.push(target);
     return { call, source, target };
   });
-  return { vertices, edges, truncated: false };
+  return { vertices, edges, truncated: path.length > edges.length };
 }
 
 function layout(vertices, availableHeight) {

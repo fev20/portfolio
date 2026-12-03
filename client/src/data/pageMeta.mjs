@@ -1,0 +1,85 @@
+import { getCatalog } from "./catalog.mjs";
+
+export const siteOrigin = "https://miel02.site";
+export const locales = ["ko", "en"];
+const dictionaries = {
+  ko: [
+    [
+      "",
+      "miel | 보안 포트폴리오",
+      "컴퓨터공학과 보안을 공부하는 miel의 프로젝트, 실습 도구와 연구 기록입니다.",
+    ],
+    [
+      "projects/",
+      "프로젝트 | miel",
+      "보안 연구와 동아리 활동, 개발 프로젝트의 역할과 공개 결과를 확인하세요.",
+    ],
+    [
+      "tools/",
+      "실습 도구 | miel",
+      "펌웨어, 코드 지도, RISC-V와 논문 재현을 브라우저에서 직접 살펴보세요.",
+    ],
+    [
+      "search/",
+      "포트폴리오 검색 | miel",
+      "한국어와 영어로 공개 프로젝트, 실습 도구, 다운로드 자료를 검색하세요.",
+    ],
+  ],
+  en: [
+    [
+      "",
+      "miel | Security portfolio",
+      "Projects, browser tools and research notes from miel, a computer engineering student studying security.",
+    ],
+    [
+      "projects/",
+      "Projects | miel",
+      "Browse security research, student activities and development projects with public records.",
+    ],
+    [
+      "tools/",
+      "Browser tools | miel",
+      "Explore firmware inspection, a Python code atlas, a RISC-V lab and a cache-policy reproduction.",
+    ],
+    [
+      "search/",
+      "Search the portfolio | miel",
+      "Search public projects, browser tools and downloads in English or Korean.",
+    ],
+  ],
+};
+const featuredImages = new Set([
+  "riscv-lab",
+  "rrip-reproduction",
+  "source-code-atlas",
+]);
+export function publicPages(locale) {
+  const base = locale === "en" ? "/en/" : "/";
+  const catalog = getCatalog(locale);
+  return [
+    ...dictionaries[locale].map(([slug, title, summary]) => ({
+      href: base + slug,
+      title,
+      summary,
+    })),
+    ...[...catalog.projects, ...catalog.tools].map(item => ({
+      href: item.href,
+      title: item.title + " | miel",
+      summary: item.summary,
+      image: featuredImages.has(item.id)
+        ? "/images/featured/" + item.id + ".webp"
+        : undefined,
+    })),
+  ].map(page => ({
+    ...page,
+    locale,
+    image: page.image || "/images/miel-720.webp",
+    alternate: locale === "en" ? page.href.slice(3) : "/en" + page.href,
+  }));
+}
+export function pageMeta(pathname) {
+  let path = pathname.replace(/^\/project\//, "/projects/");
+  if (!path.endsWith("/")) path += "/";
+  const locale = /^\/en\//.test(path) ? "en" : "ko";
+  return publicPages(locale).find(page => page.href === path);
+}

@@ -1,5 +1,11 @@
 import { parser } from '@lezer/python';
 
+export class AnalysisLimitError extends Error {
+  constructor() {
+    super('구문이나 호출 관계가 너무 많습니다. 더 작은 하위 폴더를 선택해 주세요.');
+  }
+}
+
 const DYNAMIC = '실행 시점에 결정되는 호출';
 const OUTSIDE = '선택한 소스에서 정의를 찾을 수 없음';
 const AMBIGUOUS = '이름이 가리키는 대상을 하나로 확정할 수 없음';
@@ -22,9 +28,10 @@ function children(node) {
   return result;
 }
 
-function sourceIndex(file, source, moduleName) {
+function sourceIndex(file, source, moduleName, budget) {
   const starts = [0];
   for (const match of source.matchAll(/\r\n|\n|\r/g)) {
+    if (++budget.lines > 250000) throw new AnalysisLimitError();
     starts.push(match.index + match[0].length);
   }
   function line(offset) {
@@ -46,7 +53,9 @@ function sourceIndex(file, source, moduleName) {
     const endLine = line(Math.max(from, end - 1));
     return {
       file, line: startLine, endLine,
-      code: source.slice(starts[startLine - 1], starts[endLine]).replace(/[\r\n]+$/, ''),
+      // The UI reads the full range from files. Keep per-edge evidence bounded
+      // when multiple calls share a line or function definitions overlap.
+      code: source.slice(starts[startLine - 1], Math.min(starts[endLine] ?? source.length, starts[startLine - 1] + 512)).trimEnd(),
     };
   }
   const isPackage = /(?:^|\/)__init__\.py$/.test(file);
@@ -212,6 +221,7 @@ function parseModule(module, state) {
   const { functions, pending, explicitEntries, diagnostics } = state;
   const top = parser.parse(module.source).topNode;
   top.cursor().iterate((node) => {
+    if (++state.budget.syntaxNodes > 300000) throw new AnalysisLimitError();
     if (node.type.isError && diagnostics.length < 150) {
       diagnostics.push({ file: module.file, line: module.line(node.from) });
     }
@@ -239,6 +249,7 @@ function parseModule(module, state) {
     const name = module.text(nameNode);
     if (!nameNode || !body || !name) return;
     const qualname = qualified(scope, module, name);
+    if (++state.budget.definitions > 4000 || qualname.length > 2048) throw new AnalysisLimitError();
     const isClass = node.name === 'ClassDefinition';
     const isMethod = !isClass && scope.kind === 'class';
     const record = {
@@ -278,6 +289,7 @@ function parseModule(module, state) {
   function addGuard(node, scope, owner, conditional) {
     const body = node.getChild('Body');
     if (!body) return false;
+    if (++state.budget.definitions > 4000) throw new AnalysisLimitError();
     const entry = {
       id: `${module.file}:guard:${node.from}`,
       name: '__main__ 가드', qualname: module.name,
@@ -377,6 +389,7 @@ function parseModule(module, state) {
     if (kind === 'CallExpression') {
       const callee = tokens[0];
       if (callee && callee.name !== 'ArgList') {
+        if (pending.length >= 12000) throw new AnalysisLimitError();
         if (!owner) module.firstModuleCall ??= node;
         pending.push({ module, scope, owner: owner ?? moduleOwner(), node, callee });
       }
@@ -524,9 +537,10 @@ export function analyzeProject(inputFiles) {
   const packages = new Set();
   const stripSrc = !Object.hasOwn(files, 'src/__init__.py');
   const rootPackage = Object.hasOwn(files, '__init__.py');
+  const budget = { lines: 0, syntaxNodes: 0, definitions: 0 };
   const allModules = Object.entries(files).map(([file, source]) => {
     const name = moduleNameFor(file, stripSrc);
-    const module = sourceIndex(file, source, name);
+    const module = sourceIndex(file, source, name, budget);
     module.rootPackage = rootPackage && !(stripSrc && file.startsWith('src/'));
     if (!modules.has(name)) modules.set(name, []);
     modules.get(name).push(module);
@@ -534,7 +548,7 @@ export function analyzeProject(inputFiles) {
     for (let index = 1; index < parts.length; index++) packages.add(parts.slice(0, index).join('.'));
     return module;
   });
-  for (const module of allModules) parseModule(module, { functions, pending, explicitEntries, diagnostics });
+  for (const module of allModules) parseModule(module, { functions, pending, explicitEntries, diagnostics, budget });
   const resolve = resolver(modules, packages);
   const calls = pending.map((candidate) => {
     const { module, node, owner, callee } = candidate;
@@ -543,7 +557,7 @@ export function analyzeProject(inputFiles) {
     return {
       id: `${module.file}:call:${node.from}:${node.to}`, from: owner.id,
       to: target.kind === 'function' ? target.record.id : null,
-      label: module.text(callee).replace(/\s+/g, ' ').trim(),
+      label: module.source.slice(callee.from, Math.min(callee.to, callee.from + 512)).replace(/\s+/g, ' ').trim(),
       ...module.location(node),
       ...(target.kind === 'function' ? {} : { reason, reasonCode: REASON_CODES.get(reason) }),
     };

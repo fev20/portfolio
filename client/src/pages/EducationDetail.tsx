@@ -186,50 +186,7 @@ export default function EducationDetail() {
           </motion.div>
         )}
 
-        {"pdfFile" in item && item.pdfFile && (
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.15 }}
-            className="mb-6 flex flex-wrap gap-2"
-          >
-            {(Array.isArray(item.pdfFile) ? item.pdfFile : [item.pdfFile]).map((pdf, i) => (
-              <a
-                key={i}
-                href={pdf}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-[var(--radius-sm)] text-sm transition-all hover:opacity-80"
-                style={{
-                  fontFamily: "var(--font-mono-label)",
-                  background: `color-mix(in srgb, ${color} 6%, transparent)`,
-                  border: `1px solid color-mix(in srgb, ${color} 25%, transparent)`,
-                  color,
-                }}
-              >
-                <ExternalLink size={14} />
-                수료증 / 자격증 PDF 보기{Array.isArray(item.pdfFile) && item.pdfFile.length > 1 ? ` ${i + 1}` : ""}
-              </a>
-            ))}
-          </motion.div>
-        )}
 
-        {"image" in item && (item as any).image && (
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="mb-6 space-y-4"
-          >
-            {(Array.isArray((item as any).image) ? (item as any).image : [(item as any).image]).map(
-              (img: string, i: number) => (
-                <div key={i} className="rounded-[var(--radius)] overflow-hidden" style={{ border: `1px solid color-mix(in srgb, ${color} 7%, transparent)` }}>
-                  <img src={img} alt={item.title} className="w-full h-auto" />
-                </div>
-              )
-            )}
-          </motion.div>
-        )}
       </div>
     </div>
       )}

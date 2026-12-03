@@ -22,8 +22,7 @@ export default function ProjectMedia({
   const videos = project.videos?.flatMap(video => {
     const src =
       video.sourceType === "file" ? projectAssetUrl(video.src) : video.src;
-    const thumbnail = video.thumbnail && projectAssetUrl(video.thumbnail);
-    return src ? [{ ...video, src, thumbnail }] : [];
+    return src ? [{ ...video, src }] : [];
   });
   const labelStyle = {
     fontFamily: "'JetBrains Mono', monospace",

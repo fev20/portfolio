@@ -4,6 +4,7 @@ import { Link, useParams } from "wouter";
 import DemoInlineVideo from "@/components/DemoInlineVideo";
 import { demos, type Demo, type DemoClip } from "@/data/demos";
 import { useProjects } from "@/data/projects";
+import { projectAssetUrl } from "@/lib/projectMedia";
 import NotFound from "@/pages/NotFound";
 
 function DemoClipDetails({ clip }: { clip?: DemoClip }) {
@@ -21,6 +22,7 @@ export function DemoProjectContent({ demo }: { demo: Demo }) {
   const [activeClip, setActiveClip] = useState<string | null>(null);
   const projects = useProjects();
   const linkedProject = projects.find(project => project.id === demo.projectId);
+  const relatedHref = projectAssetUrl(demo.relatedLink?.href);
   const metadata = [
     { label: "기록일", value: demo.recordedAt },
     { label: "담당 역할", value: demo.role },
@@ -68,9 +70,9 @@ export function DemoProjectContent({ demo }: { demo: Demo }) {
               <ArrowUpRight size={15} aria-hidden="true" />
             </Link>
           )}
-          {demo.relatedLink && (
+          {demo.relatedLink && relatedHref && (
             <a
-              href={demo.relatedLink.href}
+              href={relatedHref}
               target="_blank"
               rel="noopener noreferrer"
               className="btn-outline"

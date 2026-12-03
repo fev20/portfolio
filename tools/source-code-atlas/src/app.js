@@ -10,6 +10,7 @@ const LIMIT_BYTES = 12 * 1024 * 1024;
 const LIMIT_FILE = 768 * 1024;
 let state = null;
 let worker = null;
+let workerTimer;
 let serial = 0;
 
 function element(tag, options = {}, ...children) {
@@ -29,6 +30,7 @@ function status(message = '', error = false) {
 }
 
 function begin(message) {
+  clearTimeout(workerTimer);
   worker?.terminate();
   worker = null;
   ui.workspace.setAttribute('aria-busy', 'true');
@@ -47,8 +49,15 @@ function analyze(token, files, project) {
   try {
     const active = new Worker(new URL('./analysis-worker.js', import.meta.url));
     worker = active;
+    workerTimer = setTimeout(() => {
+      if (worker !== active) return;
+      active.terminate();
+      worker = null;
+      failed(token, '분석 제한 시간(15초)을 넘었습니다. 더 작은 하위 폴더를 선택해 주세요.');
+    }, 15000);
     active.onmessage = ({ data }) => {
       if (data.token !== serial) return;
+      clearTimeout(workerTimer);
       active.terminate();
       worker = null;
       if (data.error) failed(token, data.error);
@@ -60,12 +69,17 @@ function analyze(token, files, project) {
       }
     };
     active.onerror = () => {
+      if (worker !== active) return;
+      clearTimeout(workerTimer);
       active.terminate();
       if (worker === active) worker = null;
       failed(token, '분석 작업을 시작하지 못했습니다. 이 데모를 정적 HTTP 서버에서 열어 주세요.');
     };
     active.postMessage({ token, files });
   } catch {
+    clearTimeout(workerTimer);
+    worker?.terminate();
+    worker = null;
     failed(token, '이 브라우저에서 분석 작업을 시작할 수 없습니다.');
   }
 }
@@ -76,22 +90,33 @@ ui['open-example'].addEventListener('click', () => {
 });
 
 ui.folder.addEventListener('change', async () => {
-  const selected = Array.from(ui.folder.files);
-  ui.folder.value = '';
-  if (!selected.length) return;
+  const selected = ui.folder.files;
+  if (!selected?.length) return;
   const token = begin('선택한 폴더의 Python 소스를 읽는 중입니다…');
   const title = selected[0].webkitRelativePath.split('/')[0] || '내 Python 프로젝트';
-  const candidates = selected.flatMap(file => {
-    const pieces = file.webkitRelativePath.split('/').slice(1);
-    if (!pieces.length || !/\.py$/.test(file.name) || pieces.some(part => !part || part === '.' || part === '..') || pieces.slice(0,-1).some(part => ignored.has(part))) return [];
-    return [[pieces.join('/'), file]];
-  });
-  if (!candidates.length) return failed(token, '선택한 폴더에서 분석할 .py 파일을 찾지 못했습니다.');
-  if (candidates.length > LIMIT_FILES || candidates.some(([, file]) => file.size > LIMIT_FILE) || candidates.reduce((sum, [, file]) => sum + file.size, 0) > LIMIT_BYTES) {
-    return failed(token, '분석 한도는 Python 파일 800개, 파일당 768 KiB, 전체 12 MiB입니다. 소스가 들어 있는 하위 폴더를 선택해 주세요.');
-  }
+  const candidates = [];
+  let total = 0;
   try {
-    const entries = await Promise.all(candidates.map(async ([path, file]) => {
+    if (selected.length > 50000) return failed(token, '폴더에 파일이 너무 많습니다. 소스가 들어 있는 하위 폴더를 선택해 주세요.');
+    for (const file of selected) {
+      if (!file.name.endsWith('.py')) continue;
+      const relative = file.webkitRelativePath;
+      const pieces = relative.split('/').slice(1);
+      if (relative.length > 1024 || !pieces.length || pieces.some(part => !part || part === '.' || part === '..' || /[\\\u0000-\u001f]/.test(part)) || pieces.slice(0,-1).some(part => ignored.has(part))) continue;
+      total += file.size;
+      if (candidates.length >= LIMIT_FILES || file.size > LIMIT_FILE || total > LIMIT_BYTES) {
+        return failed(token, '분석 한도는 Python 파일 800개, 파일당 768 KiB, 전체 12 MiB입니다. 소스가 들어 있는 하위 폴더를 선택해 주세요.');
+      }
+      candidates.push([pieces.join('/'), file]);
+    }
+  } finally {
+    ui.folder.value = '';
+  }
+  if (!candidates.length) return failed(token, '선택한 폴더에서 분석할 .py 파일을 찾지 못했습니다.');
+  try {
+    const entries = [];
+    for (const [path, file] of candidates) {
+      if (token !== serial) return;
       const bytes = await file.arrayBuffer();
       const encoding = /^\s*#.*?coding[:=]\s*([-\w.]+)/m.exec(new TextDecoder().decode(bytes.slice(0, 256)).split(/\r?\n/, 2).join('\n'))?.[1];
       let decoder = new TextDecoder();
@@ -99,8 +124,8 @@ ui.folder.addEventListener('change', async () => {
         const label = /^(latin[-_]?1|iso[-_]?8859[-_]?1)$/i.test(encoding) ? 'iso-8859-1' : encoding.replaceAll('_','-');
         try { decoder = new TextDecoder(label); } catch { /* use UTF-8 if the browser does not know the declared encoding */ }
       }
-      return [path, decoder.decode(bytes)];
-    }));
+      entries.push([path, decoder.decode(bytes)]);
+    }
     analyze(token, Object.fromEntries(entries), { title });
   } catch {
     failed(token, '선택한 파일을 읽지 못했습니다. 폴더에 접근할 수 있는지 확인해 주세요.');
@@ -249,8 +274,17 @@ function edgeList(title, calls, outgoing) {
   const list = element('div', {}, element('h4', { className:'detail-label' }, `${title} · ${calls.length}`), buttons(calls.slice(0, 18)));
   if (calls.length > 18) {
     const rest = element('details', { className:'snippet' }, element('summary', {}, `나머지 ${calls.length - 18}개 보기`));
+    let offset = 18;
+    const more = element('button', { type:'button', className:'backlink' }, '다음 호출 보기');
+    function appendPage() {
+      more.remove();
+      rest.append(buttons(calls.slice(offset, offset + 100)));
+      offset += 100;
+      if (offset < calls.length) rest.append(more);
+    }
+    more.addEventListener('click', appendPage);
     rest.addEventListener('toggle', () => {
-      if (rest.open && rest.children.length === 1) rest.append(buttons(calls.slice(18)));
+      if (rest.open && offset === 18) appendPage();
     });
     list.append(rest);
   }
@@ -332,5 +366,5 @@ ui.path.addEventListener('click', () => { state.mode = 'path'; state.selectedCal
 if (!('webkitdirectory' in ui.folder)) {
   ui.folder.disabled = true;
   ui.folder.parentElement.setAttribute('aria-disabled','true');
-  ui['privacy-note'].textContent = '이 브라우저는 폴더 선택을 지원하지 않습니다. 공개 예제는 열 수 있습니다.';
+  byId('privacy-note').textContent = '이 브라우저는 폴더 선택을 지원하지 않습니다. 공개 예제는 열 수 있습니다.';
 }

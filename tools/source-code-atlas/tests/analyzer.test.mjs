@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import test from 'node:test';
-import { analyzeProject } from '../src/analyzer.js';
+import { AnalysisLimitError, analyzeProject } from '../src/analyzer.js';
 
 const fixture = new URL('./fixtures/local-project/', import.meta.url);
 const fixturePaths = ['app.py', 'shop/__init__.py', 'shop/audit.py', 'shop/prices.py', 'shop/sales.py'];
@@ -10,6 +10,20 @@ const localFiles = Object.fromEntries(await Promise.all(fixturePaths.map(async p
   await readFile(new URL(path, fixture), 'utf8'),
 ])));
 const project = JSON.parse(await readFile(new URL('../example/project.json', import.meta.url), 'utf8'));
+
+test('bounds per-edge evidence while preserving the complete source for the viewer', () => {
+  const source = 'def main():\n    helper()  #' + 'x'.repeat(1500) + '\n';
+  const graph = analyzeProject({ 'sample.py': source });
+  assert.equal(graph.files['sample.py'], source);
+  assert.equal(graph.calls.length, 1);
+  assert.ok(graph.calls[0].code.length <= 512);
+  assert.equal(graph.calls[0].line, 2);
+});
+
+test('rejects excessive line metadata before parsing and accepts the next project', () => {
+  assert.throws(() => analyzeProject({ 'blank.py': '\n'.repeat(250001) }), AnalysisLimitError);
+  assert.ok(analyzeProject(localFiles).functions.length > 0);
+});
 
 function definition(graph, qualname) {
   const node = graph.functions.find(node => node.qualname === qualname);

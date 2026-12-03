@@ -157,16 +157,16 @@ export const experiences = [
   {
     id: "andlab-hardware",
     projectId: "andlab-android-hardware",
-    period: "2026.10 — 현재",
+    period: "2026.10 — 2026.11.25",
     title: "AND-LAB",
     website: {
       label: "안드랩 바로가기",
       href: "https://wtcyj.github.io/and-lab/",
     },
     role: "하드웨어 담당",
-    status: "활동 중",
+    status: "개인 참여 종료",
     description:
-      "AND-LAB의 안드로이드 프로젝트에 하드웨어 담당으로 참여하고 있습니다. 안드로이드 기기의 하드웨어 구성과 부팅·보안 구조를 조사하며, 파인폰 기반 하드웨어 변경을 위한 기초 조사와 실험 준비를 진행하고 있습니다.",
+      "AND-LAB 안드로이드 프로젝트의 하드웨어 담당으로 기기 구성과 부팅·보안 구조를 조사하고, 파인폰 하드웨어 실험을 준비했습니다. 개인 참여는 2026년 11월 25일에 마쳤습니다.",
     tags: ["Android", "Hardware", "Hardware Security"],
   },
 ];
@@ -188,8 +188,6 @@ export const education = [
     subtitle: "KISA Academy",
     description: "**운영체제와 네트워크 보안**\n윈도우의 주요 기능과 보안, 리눅스의 주요 기능과 보안, 네트워크 및 보안 프로토콜 기초",
     icon: "shield",
-    pdfFile: ["/withdrawn-item-010", "/withdrawn-item-012"],
-    image: ["/withdrawn-item-009", "/withdrawn-item-011"],
   },
   {
     type: "education",
@@ -198,8 +196,6 @@ export const education = [
     subtitle: "KISA Academy",
     description: "**인프라와 웹의 위협 기술**\n후속공격 분석, 윈도우의 보안 체계 우회, 웹 보안 위협과 대응 기술",
     icon: "shield",
-    pdfFile: ["/withdrawn-item-014", "/withdrawn-item-016"],
-    image: ["/withdrawn-item-013", "/withdrawn-item-015"],
   },
   {
     type: "education",
@@ -208,8 +204,6 @@ export const education = [
     subtitle: "KISA Academy",
     description: "**침입탐지 및 차단 시스템**\nIDS/IPS 솔루션을 이용한 네트워크 위협 탐지, 차단 및 관리",
     icon: "shield",
-    pdfFile: "",
-    image: "",
   },
   {
     type: "education",
@@ -218,8 +212,6 @@ export const education = [
     subtitle: "KISA Academy",
     description: "**방화벽과 웹 애플리케이션 방화벽**\n방화벽을 이용한 네트워크 위협 탐지/차단/관리, WAF 솔루션을 이용한 웹 애플리케이션 기반 위협 탐지 차단 및 관리",
     icon: "shield",
-    pdfFile: "",
-    image: "",
   },
   {
     type: "education",
@@ -228,8 +220,6 @@ export const education = [
     subtitle: "KISA Academy",
     description: "MITRE ATT&CK 프레임워크 개요 이해와 활용",
     icon: "shield",
-    pdfFile: "",
-    image: "",
   },
   {
     type: "education",
@@ -238,18 +228,14 @@ export const education = [
     subtitle: "KISA",
     description: "정보보호의 개본 개념부터 최신 공격 및 방어 기법 네트워크 모델, 장비, 서비스에 대한 이해 윈도우, 리눅스, 시스템의 핵심 개념 학습 웹의 기본 개념과 보안의 기초 이해",
     icon: "shield",
-    pdfFile: "",
-    image: "",
   },
   {
     type: "education",
-    period: "2026.03.08 — 2025.06.09",
+    period: "개인 수강 기간 미확인",
     title: "반도체 설계 입문",
     subtitle: "디지털 세상의 기본 회로 배우기",
     description: "반도체 설계 단계, Logic Block, Storage, Timing, 설계 구현, 연산 회로",
     icon: "cpu",
-    pdfFile: "",
-    image: "",
   },
 ];
 
@@ -260,8 +246,6 @@ export const certifications = [
     title: "IEQ 인터넷 윤리 자격 지도사",
     issuer: "국가공인",
     icon: "award",
-    pdfFile: "",
-    image: "",
   },
   {
     type: "cert",
@@ -269,8 +253,6 @@ export const certifications = [
     title: "MOS PowerPoint 2016",
     issuer: "Microsoft 국제공인",
     icon: "award",
-    pdfFile: "",
-    image: "",
   },
   {
     type: "cert",
@@ -278,8 +260,6 @@ export const certifications = [
     title: "MOS Excel 2016 Expert",
     issuer: "Microsoft 국제공인",
     icon: "award",
-    pdfFile: "",
-    image: "",
   },
 ];
 

@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta
       name="viewport"
-      content="width=device-width, initial-scale=1.0, maximum-scale=1"
+      content="width=device-width, initial-scale=1.0"
     />
     <script>
       (function (location) {
@@ -16,15 +16,18 @@
               return segment.replace(/~and~/g, "&");
             })
             .join("?");
-          window.history.replaceState(
-            null,
-            null,
-            location.pathname.slice(0, -1) + decoded + location.hash
-          );
+          var target = location.pathname.slice(0, -1) + decoded + location.hash;
+          try {
+            var route = new URL(target, location.origin);
+            if (route.origin === location.origin && target[0] === "/" && target[1] !== "/") {
+              window.history.replaceState(null, "", route.pathname + route.search + route.hash);
+            }
+          } catch { /* Keep the current route when the bookmark is malformed. */ }
         }
       })(window.location);
     </script>
     <title>Security Portfolio</title>
+    <link rel="icon" href="/favicon.ico" sizes="any">
     <meta
       name="description"
       content="Security portfolio for hardware security, web security, and secure systems."
@@ -52,7 +55,7 @@
     />
   </head>
 
-  <body style="background: #fff4de; margin: 0">
+  <body>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

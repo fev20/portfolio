@@ -38,6 +38,7 @@ export type Project = {
   period?: string;
   status?: string;
   files?: ProjectEntry[];
+  hasRestrictedFiles?: boolean;
   photos?: ProjectPhoto[];
   videos?: ProjectVideo[];
   sections?: { title: string; paragraphs?: string[]; items?: string[] }[];

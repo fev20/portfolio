@@ -1,0 +1,265 @@
+[
+  {
+    "id": "cors-misconfiguration",
+    "category": "research",
+    "tags": [
+      "CORS",
+      "Web security"
+    ]
+  },
+  {
+    "id": "atm-skimming",
+    "category": "research",
+    "tags": [
+      "ATM",
+      "Hardware security"
+    ]
+  },
+  {
+    "id": "crypto-contest",
+    "category": "research",
+    "tags": [
+      "Cryptography",
+      "Competition"
+    ]
+  },
+  {
+    "id": "bug-bounty-research",
+    "category": "research",
+    "tags": [
+      "Bug bounty",
+      "Web security"
+    ]
+  },
+  {
+    "id": "msg-ctf",
+    "category": "contest",
+    "tags": [
+      "CTF",
+      "Web security"
+    ]
+  },
+  {
+    "id": "sejong-hacktheon",
+    "category": "contest",
+    "tags": [
+      "CTF",
+      "HackTheon",
+      "2025"
+    ]
+  },
+  {
+    "id": "chungcheong-contest",
+    "category": "contest",
+    "tags": [
+      "CTF",
+      "Cybersecurity"
+    ]
+  },
+  {
+    "id": "kuctf",
+    "category": "contest",
+    "tags": [
+      "CTF",
+      "KUCTF"
+    ]
+  },
+  {
+    "id": "sejong-hacktheon-2026",
+    "category": "contest",
+    "tags": [
+      "CTF",
+      "HackTheon",
+      "2026"
+    ]
+  },
+  {
+    "id": "sekurity-activity",
+    "category": "education",
+    "tags": [
+      "seKUrity",
+      "Mentoring"
+    ]
+  },
+  {
+    "id": "web-vuln-education",
+    "category": "education",
+    "tags": [
+      "XSS",
+      "Teaching",
+      "Web security"
+    ]
+  },
+  {
+    "id": "crypto-study",
+    "category": "education",
+    "tags": [
+      "Cryptography",
+      "Presentation"
+    ]
+  },
+  {
+    "id": "sekurity-seminar",
+    "category": "education",
+    "tags": [
+      "seKUrity",
+      "Seminar"
+    ]
+  },
+  {
+    "id": "WHS",
+    "category": "education",
+    "tags": [
+      "WhiteHat School",
+      "Security education"
+    ]
+  },
+  {
+    "id": "sekurity-homepage",
+    "category": "web",
+    "tags": [
+      "Node.js",
+      "seKUrity"
+    ]
+  },
+  {
+    "id": "portfolio-site",
+    "category": "web",
+    "tags": [
+      "React",
+      "TypeScript",
+      "GitHub Pages"
+    ],
+    "links": [
+      {
+        "label": {
+          "ko": "소스 코드",
+          "en": "Source code"
+        },
+        "href": "https://github.com/fev20/portfolio"
+      }
+    ]
+  },
+  {
+    "id": "escape-room",
+    "category": "web",
+    "tags": [
+      "React",
+      "JavaScript",
+      "Game"
+    ]
+  },
+  {
+    "id": "balloon-ride",
+    "category": "web",
+    "tags": [
+      "React",
+      "JavaScript",
+      "Team project"
+    ],
+    "links": [
+      {
+        "label": {
+          "ko": "팀 저장소",
+          "en": "Team repository"
+        },
+        "href": "https://github.com/KKUKUKEY/balloonride"
+      }
+    ]
+  },
+  {
+    "id": "embediz-research-website",
+    "category": "web",
+    "tags": [
+      "GitHub Pages",
+      "Embedded security",
+      "HTML"
+    ],
+    "links": [
+      {
+        "label": {
+          "ko": "연구팀 사이트",
+          "en": "Research team site"
+        },
+        "href": "https://fev20.github.io/Embediz/"
+      },
+      {
+        "label": {
+          "ko": "소스 코드",
+          "en": "Source code"
+        },
+        "href": "https://github.com/fev20/Embediz"
+      }
+    ],
+    "period": {
+      "ko": "2026년 11월",
+      "en": "November 2026"
+    },
+    "role": {
+      "ko": "웹사이트 기획·제작",
+      "en": "Website planning and implementation"
+    }
+  },
+  {
+    "id": "fault-injection",
+    "category": "hardware",
+    "tags": [
+      "Fault injection",
+      "Hardware security"
+    ]
+  },
+  {
+    "id": "andlab-android-hardware",
+    "category": "hardware",
+    "tags": [
+      "Android",
+      "PinePhone",
+      "Hardware security"
+    ],
+    "links": [
+      {
+        "label": {
+          "ko": "AND-LAB 팀 사이트",
+          "en": "AND-LAB team site"
+        },
+        "href": "https://wtcyj.github.io/and-lab/"
+      }
+    ],
+    "period": {
+      "ko": "2026.10 — 2026.11.25",
+      "en": "Oct 2026 – 25 Nov 2026"
+    },
+    "role": {
+      "ko": "하드웨어 조사",
+      "en": "Hardware research"
+    },
+    "status": {
+      "ko": "개인 참여 종료",
+      "en": "Participation ended"
+    }
+  },
+  {
+    "id": "vice-president",
+    "category": "community",
+    "tags": [
+      "Leadership",
+      "Club"
+    ]
+  },
+  {
+    "id": "pentest-collaboration",
+    "category": "community",
+    "tags": [
+      "Collaboration",
+      "Web security"
+    ]
+  },
+  {
+    "id": "whs-class-lead",
+    "category": "community",
+    "tags": [
+      "Team coordination",
+      "WhiteHat School"
+    ]
+  }
+]

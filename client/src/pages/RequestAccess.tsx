@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useLocation } from "wouter";
 import { profile } from "@/data/portfolio";
+import { authEnabled } from "@/utils/auth";
 
 const EXAMPLE_TEXT = `이름: 홍길동
 소속: WHS / seKUrity 등 (공란은 가능은하나 확인하는데 시간이 오래걸릴 수 있습니다.)
@@ -11,7 +12,7 @@ export default function RequestAccess() {
   const [content, setContent] = useState("");
 
   const handleSend = () => {
-    const subject = "[Portfolio] 비밀번호 요청";
+    const subject = "[Portfolio] 자료 열람 문의";
     const body = content.trim() || EXAMPLE_TEXT;
     const mailto = `mailto:${profile.email}?subject=${encodeURIComponent(
       subject
@@ -53,7 +54,7 @@ export default function RequestAccess() {
               marginBottom: "0.4rem",
             }}
           >
-            비밀번호 요청하기
+            자료 열람 문의
           </h1>
           <p
             style={{
@@ -62,7 +63,7 @@ export default function RequestAccess() {
               color: "var(--ink-muted)",
             }}
           >
-            비밀번호를 모르시나요? 아래 형식으로 작성 후 전송해주시면 이메일로 안내드립니다.
+            열람하려는 자료와 연락처를 적어 주세요. 메일 앱에서 내용을 확인한 뒤 보낼 수 있습니다.
           </p>
         </div>
 
@@ -105,6 +106,7 @@ export default function RequestAccess() {
             onChange={(e) => setContent(e.target.value)}
             placeholder="위 예시 형식대로 작성해주세요"
             rows={6}
+            maxLength={4000}
             className="w-full px-4 py-3 rounded-[var(--radius-sm)] outline-none resize-none"
             style={{
               background: "var(--sage-soft)",
@@ -131,10 +133,10 @@ export default function RequestAccess() {
               cursor: "pointer",
             }}
           >
-            전송
+            메일 작성
           </button>
           <button
-            onClick={() => setLocation("/login")}
+            onClick={() => setLocation(authEnabled ? "/login" : "/")}
             className="px-5 py-2.5 rounded-[var(--radius-sm)]"
             style={{
               background: "var(--sage-soft)",

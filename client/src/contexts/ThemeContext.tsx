@@ -1,4 +1,10 @@
-import React, { createContext, useContext, useEffect, useState } from "react";
+import React, {
+  createContext,
+  useContext,
+  useEffect,
+  useLayoutEffect,
+  useState,
+} from "react";
 
 type Theme = "light" | "dark";
 
@@ -19,32 +25,47 @@ interface ThemeProviderProps {
 export function ThemeProvider({
   children,
   defaultTheme = "light",
-  switchable = false,
+  switchable = true,
 }: ThemeProviderProps) {
-  const [theme, setTheme] = useState<Theme>(() => {
-    if (switchable) {
-      const stored = localStorage.getItem("theme");
-      return (stored as Theme) || defaultTheme;
+  function readTheme() {
+    if (!switchable || typeof window === "undefined") return defaultTheme;
+    try {
+      const stored = window.localStorage.getItem("theme");
+      if (stored === "light" || stored === "dark") return stored;
+    } catch {
+      /* Private browsing can disable storage. */
     }
-    return defaultTheme;
-  });
-
+    return window.matchMedia?.("(prefers-color-scheme: dark)").matches
+      ? "dark"
+      : defaultTheme;
+  }
+  const [theme, setTheme] = useState<Theme>(readTheme);
   useEffect(() => {
-    const root = document.documentElement;
-    if (theme === "dark") {
-      root.classList.add("dark");
-    } else {
-      root.classList.remove("dark");
-    }
+    if (!switchable) return;
+    const media = window.matchMedia("(prefers-color-scheme: dark)");
+    const sync = () => setTheme(readTheme());
+    window.addEventListener("storage", sync);
+    media.addEventListener("change", sync);
+    return () => {
+      window.removeEventListener("storage", sync);
+      media.removeEventListener("change", sync);
+    };
+  }, [switchable, defaultTheme]);
 
-    if (switchable) {
-      localStorage.setItem("theme", theme);
-    }
-  }, [theme, switchable]);
+  useLayoutEffect(() => {
+    document.documentElement.classList.toggle("dark", theme === "dark");
+  }, [theme]);
 
   const toggleTheme = switchable
     ? () => {
-        setTheme(prev => (prev === "light" ? "dark" : "light"));
+        const next = theme === "light" ? "dark" : "light";
+        document.documentElement.classList.toggle("dark", next === "dark");
+        setTheme(next);
+        try {
+          window.localStorage.setItem("theme", next);
+        } catch {
+          /* The change still applies to this tab. */
+        }
       }
     : undefined;
 

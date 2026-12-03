@@ -1,0 +1,50 @@
+import path from "node:path";
+import { describe, expect, it } from "vitest";
+import { readPublicProjectCopy, selectPublicProjectCopy } from "../../../scripts/public-project-copy.mjs";
+import { getCatalog } from "./catalog.mjs";
+import metadata from "./catalog-projects.json";
+import downloads from "./catalog-downloads.json";
+
+function fixtures() {
+  return metadata.map(project => ({
+    id: project.id,
+    title: "공개 제목", description: "공개 소개", titleEn: "Public title", descriptionEn: "Public summary",
+    files: downloads.filter(item => item.owner === project.id).map(item => ({ protection: false, url: item.href })),
+  }));
+}
+
+describe("public portfolio catalog", () => {
+  it("publishes revised titles from approved records and excludes unlisted data", () => {
+    const rows = fixtures();
+    rows[0].title = "바뀐 제목";
+    const data = selectPublicProjectCopy([...rows, { ...rows[0], id: "unpublished-fixture", title: "INTERNAL_FIXTURE" }]);
+    expect(data[rows[0].id].title.ko).toBe("바뀐 제목");
+    expect(JSON.stringify(data).includes("INTERNAL_FIXTURE")).toBe(false);
+    expect("files" in data[rows[0].id]).toBe(false);
+  });
+
+  it("blocks stale download publication after a file's visibility changes", () => {
+    const rows = fixtures();
+    const owner = rows.find(item => item.files.length)!;
+    owner.files[0].protection = true;
+    expect(() => selectPublicProjectCopy(rows)).toThrow("permissions");
+  });
+
+  it("publishes the same bilingual text through Vite and the Node build adapter", () => {
+    const nodeCopy = readPublicProjectCopy(path.resolve(process.cwd(), "client/src/data/projects.json"));
+    for (const locale of ["ko", "en"] as const) {
+      const catalog = getCatalog(locale);
+      expect(catalog.projects.length).toBe(metadata.length);
+      for (const item of catalog.projects) {
+        const record = catalog.search.find(entry => entry.kind === "project" && entry.id === item.id);
+        expect(record?.title).toBe(nodeCopy[item.id].title[locale]);
+        expect(record?.summary).toBe(nodeCopy[item.id].summary[locale]);
+      }
+      for (const item of catalog.featured) {
+        expect([item.problem, item.technology, item.result, item.limitation, item.nextStep].every(Boolean)).toBe(true);
+        expect(catalog.search.find(entry => entry.id === item.id)?.description).toContain(item.result);
+      }
+      expect(new Set(catalog.search.map(row => row.kind + "/" + row.id)).size).toBe(catalog.search.length);
+    }
+  });
+});

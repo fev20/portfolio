@@ -6,6 +6,8 @@ const base = path => path.split('/').at(-1);
 const stem = path => base(path).replace(/\.md$/i, '');
 const dir = path => path.includes('/') ? path.slice(0, path.lastIndexOf('/')) : '';
 const isExternal = value => /^(?:[a-z][a-z0-9+.-]*:|\/\/)/i.test(value);
+export const maxNoteBytes = 2 * 1024 * 1024;
+const tooComplex = () => new Error('노트 구조가 분석 한도를 넘었습니다. 더 작은 파일이나 폴더를 선택하세요.');
 export function cleanPath(path) {
   const parts = [];
   for (const part of normalize(path).replaceAll('\\', '/').split('/')) {
@@ -37,6 +39,7 @@ function visibleText(text) {
         let run=1;while(line[i+run]==='`')run++;const delimiter='`'.repeat(run);let end=line.indexOf(delimiter,i+run);
         while(end>=0&&(line[end-1]==='`'||line[end+run]==='`'))end=line.indexOf(delimiter,end+run);
         if(end>=0){out+=' '.repeat(end+run-i);i=end+run;continue;}
+        out+=delimiter;i+=run;continue;
       }
       out+=line[i++];
     }
@@ -63,9 +66,8 @@ function aliasesFrom(text) {
   } else warning = 'aliases는 YAML 목록 형식이어야 합니다.';
   return { aliases: values.filter(Boolean).map(normalize), end: fm[0].length, warning };
 }
-function mdDestinations(text) {
-  const found = []; // Inline destinations, including balanced parentheses and optional titles.
-  const re = /!?\[(?!\[)(?:\\.|[^\]\\])*\]\(/g; let m;
+function mdDestinations(text, add) {
+  const re = /!?\[(?!\[)(?:\\.|[^\[\]\\\n])*\]\(/g; let m;
   while ((m = re.exec(text))) {
     let i = re.lastIndex, start = i, depth = 1, angle = text[i] === '<', dest = '';
     if (angle) { i++; start = i; while (i < text.length && text[i] !== '>' && text[i] !== '\n') i++; if(text[i] !== '>') continue; dest = text.slice(start,i); }
@@ -79,30 +81,49 @@ function mdDestinations(text) {
       }
       dest = text.slice(start, i).replace(/\\([()])/g, '$1');
     }
-    if (dest) found.push({ raw: dest, index: m.index, kind: 'markdown' });
+    if (dest) add({ raw: dest, index: m.index, kind: 'markdown' });
   }
   // Reference definitions are inspected once; uses are not counted again.
-  for (const match of text.matchAll(/^ {0,3}\[[^\]]+\]:\s*(?:<([^>]+)>|(\S+))/gm)) found.push({raw:match[1]||match[2],index:match.index,kind:'reference'});
-  return found;
+  for (const match of text.matchAll(/^ {0,3}\[[^\]\n]+\]:[ \t]*(?:<([^>\n]+)>|(\S+))/gm)) add({raw:match[1]||match[2],index:match.index,kind:'reference'});
 }
-export function parseNote(path, text) {
+export function parseNote(path, text, budget = {refs:0, headings:0}) {
+  if(text.length > maxNoteBytes) throw tooComplex();
+  const starts = [0];
+  for(let index=0; index<text.length; index++){
+    if(index - starts.at(-1) > 16384 || starts.length > 40000) throw tooComplex();
+    if(text[index] === '\n') starts.push(index + 1);
+  }
   const fm = aliasesFrom(text); const visible = visibleText(text); const content = visible.slice(fm.end);
+  if(fm.aliases.length > 100 || fm.aliases.some(alias => alias.length > 500)) throw tooComplex();
   const headingStack = [], headings = [];
   for (const match of content.matchAll(/^ {0,3}(#{1,6})\s+(.+?)(?:\s+#+)?\s*$/gm)) {
     const level = match[1].length; const title = normalize(match[2].replace(/[*_`]/g,'').trim());
+    if(++budget.headings > 20000 || headings.length >= 2000 || title.length > 2048) throw tooComplex();
     while(headingStack.length && headingStack.at(-1).level >= level) headingStack.pop();
     headings.push({title, level, chain:[...headingStack.map(h=>h.title),title]}); headingStack.push({title,level});
   }
-  for (const match of content.matchAll(/^([^\n]+)\n(?:={3,}|-{3,})\s*$/gm)) headings.push({title:normalize(match[1].trim()),level:1,chain:[normalize(match[1].trim())]});
+  for (const match of content.matchAll(/^([^\n]+)\n(?:={3,}|-{3,})\s*$/gm)) {
+    if(++budget.headings > 20000 || headings.length >= 2000 || match[1].length > 2048) throw tooComplex();
+    const title = normalize(match[1].trim());
+    headings.push({title,level:1,chain:[title]});
+  }
   const blocks = [...content.matchAll(/(?:^|\s)\^([a-zA-Z0-9-]+)\s*$/gm)].map(m=>m[1]);
   const refs = [];
-  for (const m of visible.matchAll(/!?\[\[([^\]\n]+)\]\]/g)) {
+  function addRef({raw,index,kind}) {
+    if(++budget.refs > 12000 || refs.length >= 4000 || raw.length > 2048) throw tooComplex();
+    let low = 0, high = starts.length;
+    while(low + 1 < high){
+      const mid = (low + high) >>> 1;
+      if(starts[mid] <= index) low = mid; else high = mid;
+    }
+    refs.push({raw,kind,line:low+1});
+  }
+  for (const m of visible.matchAll(/!?\[\[([^\[\]\n]+)\]\]/g)) {
     let slashes=0;for(let i=m.index-1;i>=0&&visible[i]==='\\';i--)slashes++;
     if(slashes%2)continue;
-    refs.push({raw:m[1].split(/\\?\|/)[0].trim(),index:m.index,kind:'wiki'});
+    addRef({raw:m[1].split(/\\?\|/)[0].trim(),index:m.index,kind:'wiki'});
   }
-  refs.push(...mdDestinations(visible));
-  for (const r of refs) { r.line = visible.slice(0,r.index).split('\n').length; delete r.index; }
+  mdDestinations(visible, addRef);
   return {path:normalize(path),name:stem(path),aliases:fm.aliases,headings,blocks,refs,warning:fm.warning,
     fingerprint:content.replace(/^#\s+.*$/m,'').replace(/\s+/g,' ').trim()};
 }
@@ -110,12 +131,24 @@ function pushMap(map, k, value) { const list=map.get(k)||[]; if(!list.includes(v
 function decode(value){try{return decodeURIComponent(value);}catch{return value;}}
 function headingKey(s){return key(s).replace(/[*_`]/g,'').replace(/\s+/g,' ').trim();}
 export function auditVault(files, options={}) {
+  if(!Array.isArray(files) || files.length > 20000) throw tooComplex();
   const all = new Map(); const diagnostics=[];
+  const diagnostic = item => { if(diagnostics.length >= 250) throw tooComplex(); diagnostics.push(item); };
   for(const file of files) {
     const p=cleanPath(file.path); if(!p || p.split('/').some(x=>x.startsWith('.'))) continue;
-    if(all.has(p)) diagnostics.push({path:p,detail:'동일 경로의 입력이 중복되어 첫 파일만 검사했습니다.'}); else all.set(p,{...file,path:p});
+    if(p.length > 1024) throw tooComplex();
+    if(all.has(p)) diagnostic({path:p,detail:'동일 경로의 입력이 중복되어 첫 파일만 검사했습니다.'}); else all.set(p,{...file,path:p});
   }
-  const notes = [...all.values()].filter(f=>/\.md$/i.test(f.path)&&typeof f.text==='string').map(f=>parseNote(f.path,f.text));
+  const noteFiles = [...all.values()].filter(f=>/\.md$/i.test(f.path)&&typeof f.text==='string');
+  if(noteFiles.length > 4000) throw tooComplex();
+  const budget = {refs:0, headings:0};
+  const notes = noteFiles.map(f=>parseNote(f.path,f.text,budget));
+  let candidateCharacters = 0;
+  function countCandidates(paths) {
+    if(paths.length > 64) throw tooComplex();
+    for(const path of paths) candidateCharacters += path.length;
+    if(candidateCharacters > 2*1024*1024) throw tooComplex();
+  }
   const noteMap=new Map(notes.map(n=>[n.path,n])); const names=new Map(), aliases=new Map(), casePaths=new Map();
   for(const path of all.keys()) {pushMap(names,key(base(path)),path);if(/\.md$/i.test(path))pushMap(names,key(stem(path)),path);pushMap(casePaths,key(path),path);}
   for(const n of notes) for(const a of n.aliases) pushMap(aliases,key(a),n.path);
@@ -140,9 +173,11 @@ export function auditVault(files, options={}) {
       if(!candidates.length){for(const p of paths.filter(Boolean)) for(const x of [p,p+'.md']) candidates.push(...casePaths.get(key(x))||[]);fallback=!!candidates.length;}
     }
     candidates=[...new Set(candidates)];
+    countCandidates(candidates);
     const common={source,line:ref.line,target:raw,kind:ref.kind,candidates};
     if(!candidates.length) {
       const a=aliases.get(key(target))||[];
+      countCandidates(a);
       if(a.length)return {...common,status:'alias',candidates:a,detail:'별칭과 일치합니다. 실제 파일 이름을 대상으로 사용하세요.'};
       const attachment=/\.[a-z0-9]{1,8}$/i.test(target)&&!target.toLowerCase().endsWith('.md');
       return {...common,status:options.complete?'missing':'unresolved',detail:options.complete?'가져온 폴더에서 대상을 찾지 못했습니다.':attachment?'선택하지 않은 첨부파일일 수 있습니다.':'선택하지 않은 노트일 수 있습니다.'};
@@ -162,7 +197,7 @@ export function auditVault(files, options={}) {
     }
     return {...common,destination,status:'ok',detail:''};
   }
-  const links=[]; for(const n of notes){if(skip(n.path))continue;for(const ref of n.refs){const r=resolve(n.path,ref);if(r)links.push(r);} if(n.warning)diagnostics.push({path:n.path,detail:n.warning});}
+  const links=[]; for(const n of notes){if(skip(n.path))continue;for(const ref of n.refs){const r=resolve(n.path,ref);if(r)links.push(r);} if(n.warning)diagnostic({path:n.path,detail:n.warning});}
   const edgeSet=new Set(),edges=[];
   for(const l of links) if(l.destination&&noteMap.has(l.destination)&&l.source!==l.destination){const k=l.source+'\0'+l.destination;if(!edgeSet.has(k)){edgeSet.add(k);edges.push({source:l.source,target:l.destination});}}
   const indegree=new Map(),outdegree=new Map();for(const e of edges){indegree.set(e.target,(indegree.get(e.target)||0)+1);outdegree.set(e.source,(outdegree.get(e.source)||0)+1);}

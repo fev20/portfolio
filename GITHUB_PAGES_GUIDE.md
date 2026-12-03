@@ -1,108 +1,36 @@
 # GitHub Pages 배포 가이드
 
-이 가이드를 따라하면 **무료로** `https://username.github.io/portfolio` 주소로 포트폴리오를 공개할 수 있습니다.
+이 저장소는 `https://miel02.site/`의 도메인 루트에서 포트폴리오를 제공한다. GitHub Actions가 검사를 마친 정적 파일을 Pages에 배포한다. 방문자용 검색과 도구는 별도 서버나 유료 API 없이 동작한다. [포트폴리오 구조와 운영](docs/portfolio-upgrade.md) · [콘텐츠 편집과 출처](docs/content-guide.md)
 
----
+## 로컬에서 배포본 확인
 
-## 1단계: GitHub 저장소 생성
+Node.js 24와 npm을 사용한다. 두 의존성 트리는 각 디렉터리의 `package-lock.json`으로 설치한다. 저장소 루트에서 실행한다.
 
-1. [github.com](https://github.com) 에 로그인
-2. 우측 상단 `+` → **New repository** 클릭
-3. Repository name: `portfolio` (또는 원하는 이름)
-4. **Public** 선택 (GitHub Pages 무료 사용 조건)
-5. **Create repository** 클릭
-
----
-
-## 2단계: 코드 업로드
-
-터미널에서 아래 명령어 실행:
-
-```bash
-cd /home/ubuntu/portfolio
-git init
-git add .
-git commit -m "Initial portfolio"
-git branch -M main
-git remote add origin https://github.com/YOUR_USERNAME/portfolio.git
-git push -u origin main
+```sh
+npm ci --ignore-scripts
+npm --prefix tools/source-code-atlas ci --ignore-scripts
+npm run check
+npm test
+npm run build:pages
+node scripts/verify-release.mjs
+python scripts/check-static-pages.py
+npm run preview
 ```
 
-> `YOUR_USERNAME`을 본인 GitHub 아이디로 변경하세요.
+미리보기 서버가 출력한 로컬 주소에서 한국어·영어 홈과 프로젝트 상세 페이지를 열고 새로고침한다. 검색 결과의 자료, 도구의 실행·복귀, 이전 해시 북마크를 확인한다. Python 3가 `python3`으로 설치된 환경에서는 `python3 scripts/check-static-pages.py`를 실행한다. 브라우저 회귀 검사와 전후 성능 측정 명령은 운영 문서에 있다. [검증 절차](docs/portfolio-upgrade.md#회귀-검사와-성능-측정)
 
----
+## 공개 자료 반영
 
-## 3단계: GitHub Pages 활성화
+- 프로젝트 소개와 검색 대상은 발행 카탈로그에서 관리한다. 공개해도 되는 PDF·이미지·실행 파일은 검토 후 `scripts/public-assets.json`에 등록한다. 프로젝트 미디어에는 참조 중인 허용 형식·해시 이름의 사진과 영상을 사용한다. [콘텐츠 편집 기준](docs/content-guide.md)
+- 보호 자료와 식별정보가 있는 증서 원본은 로컬에 보관한다. 정적 사이트에서는 열람 문의를 제공한다. 제한 열람에 필요한 인증과 비공개 저장소는 별도의 운영 범위다.
+- 파일 교체 시 원본, 썸네일, 검색·다운로드 목록, 현재 Git 추적 상태를 함께 점검한다. 이전 공개 커밋이나 외부 복사본에 남은 파일은 현재 배포에서 제외한 후에도 별도의 대응이 필요하다.
+- 배포 대상은 `dist/public`이다. 빌드 시 공개 자산을 선별하고 HTML에 적용 가능한 콘텐츠 보안 정책을 삽입한다. 로컬 편집기, 업로드·Git 조작 기능, 서버 실행 파일과 소스맵은 Pages에 올리지 않는다.
 
-1. 저장소 페이지에서 **Settings** 탭 클릭
-2. 왼쪽 메뉴에서 **Pages** 클릭
-3. **Source** → `GitHub Actions` 선택
-4. 저장
+## 배포와 운영 확인
 
----
+1. 현재 저장소의 Pages 게시 소스는 `GitHub Actions`를 사용한다. 저장소를 처음 연결하는 관리자는 **Settings → Pages → Build and deployment**에서 소스를 확인한다.
+2. main 대상 PR은 잠금 파일 설치, 의존성 보안 권고, 타입·회귀 검사, 도구 재빌드, HTML·브라우저·배포물 검사를 실행한다. 변경 파일과 검사 결과를 검토하고 기존 저장소 절차로 main에 반영한다. 검사 단계에서는 저장소 읽기 권한만 사용한다.
+3. main의 push 또는 main에서 수동으로 실행한 워크플로가 같은 검사를 통과하면 `dist/public`을 업로드한다. 배포 전용 작업이 Pages·OIDC 쓰기 권한을 사용해 해당 산출물을 배포한다. 진행 상태와 대상 커밋은 **Actions → Verify and deploy GitHub Pages**에서 확인한다. [워크플로 정의](.github/workflows/deploy.yml)
+4. 배포가 끝난 뒤 운영 주소에서 상세 URL 직접 접근·새로고침, 검색, 다운로드, 기존 도구 주소를 확인한다. `/sitemap.xml`과 공개 소개 HTML 원문에서 운영 도메인의 canonical·언어별 대체 주소를 확인한다. [운영 사이트](https://miel02.site/)
 
-## 4단계: 배포 확인
-
-- `main` 브랜치에 push하면 자동으로 배포됩니다
-- Actions 탭에서 배포 진행 상황 확인 가능
-- 배포 완료 후 접속 주소: `https://YOUR_USERNAME.github.io/portfolio`
-
----
-
-## 5단계: base URL 설정 (중요!)
-
-`vite.config.pages.ts` 파일에서 `base` 값을 확인하세요:
-
-```ts
-base: "/",           // 커스텀 도메인 사용 시
-base: "/portfolio/", // username.github.io/portfolio 형태 사용 시
-```
-
-저장소 이름이 `portfolio`라면 `base: "/portfolio/"` 로 변경 후 다시 push하세요.
-
----
-
-## 커스텀 도메인 연결 (선택)
-
-1. Settings → Pages → Custom domain에 도메인 입력
-2. DNS 설정에서 CNAME 레코드를 `YOUR_USERNAME.github.io`로 지정
-3. `vite.config.pages.ts`에서 `base: "/"` 로 설정
-
----
-
-## 포트폴리오 내용 수정
-
-프로젝트는 `client/src/data/projects.json`에서 관리합니다. 그 외 아래 내용은 `client/src/data/portfolio.ts`에서 수정합니다.
-
-| 항목 | 수정 위치 |
-|------|-----------|
-| 이름, 이메일, GitHub | `profile` 객체 |
-| 블로그/노션 링크 | `profile.blog`, `profile.notion` |
-| 이력서 PDF | `files` 배열의 `resume` 항목 |
-| About 소개글 | `about.paragraphs` |
-| 기술 스택 | `skills` 배열 |
-| 프로젝트 | `client/src/data/projects.json`의 배열 |
-| 활동 경험 | `experiences` 배열 |
-| 학력/자격증 | `education`, `certifications` 배열 |
-
-프로젝트의 `id`는 상세 주소에 사용합니다. 제목을 변경할 때는 기존 `id`를 유지하고, 새 프로젝트의 `id`는 중복되지 않게 정합니다. 기존 `sejong-hacktheon`과 `pentest-collaboration` 주소는 이전과 같은 항목을 표시합니다. 두 주소를 공유하던 나머지 카드는 각각 `sejong-hacktheon-2026`, `whs-class-lead`에서 열립니다.
-
-### 이력서 PDF 추가 방법
-
-1. Manus 터미널에서: `manus-upload-file --webdev resume.pdf`
-2. 반환된 URL을 `files` 배열의 `resume.url`에 붙여넣기
-
-### 파일/링크 추가 방법
-
-`client/src/data/portfolio.ts`의 `files` 배열에 항목 추가:
-
-```ts
-{
-  id: "my-report",
-  label: "보고서 제목",
-  url: "https://notion.so/your-page",  // 노션 링크 또는 파일 URL
-  type: "link",    // "link" = 새 탭으로 열기, "download" = 다운로드
-  icon: "external-link",
-  description: "설명",
-}
-```
+현재 기준 경로는 `/`이다. 도메인이나 하위 경로를 변경해야 하는 경우 Vite의 기준 경로, `client/src/data/pageMeta.mjs`의 사이트 주소, 사이트맵, 404 및 예전 주소 복원, 독립 도구의 복귀 링크와 자산 경로를 함께 검토한다. DNS·도메인 또는 Pages 계정 설정을 변경하려면 해당 관리 권한이 필요하다.

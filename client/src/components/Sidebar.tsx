@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { ChevronRight } from "lucide-react";
 import { Link, useLocation } from "wouter";
-import { verifyAuth, logout, UserRole } from "@/utils/auth";
+import { authEnabled, verifyAuth, logout, UserRole } from "@/utils/auth";
 import {
   profile,
   education,
@@ -47,7 +47,8 @@ function LoginBlock() {
 
   const handleLogout = async () => {
     await logout();
-    window.location.href = "/";
+    setUserRole(null);
+    setLocation("/");
   };
 
   const roleLabel: Record<UserRole, string> = {
@@ -295,7 +296,7 @@ export default function Sidebar() {
           </span>
         </div>
         {/* ── login 블록 ── */}
-        <LoginBlock />
+        {authEnabled && <LoginBlock />}
 
         {/* ── profile 블록 ── */}
         <div

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko">
+<html data-tool="moa" lang="ko">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -9,15 +9,16 @@
   <title>모아 · 자료함 시연</title>
   <link rel="stylesheet" href="./style.css">
   <script type="module" src="./demo.js"></script>
+  <link rel="stylesheet" href="../tool-ui/nav.css">
+  <script defer src="../tool-ui/nav.js"></script>
 </head>
 <body>
   <a class="skip" href="#main">본문으로 건너뛰기</a>
-  <header class="masthead">
-    <div class="shell masthead-inner">
-      <a class="back" href="../?section=ai-development#ai-development"><span aria-hidden="true">←</span> 포트폴리오</a>
-      <span class="section-label">AI in Practice <span aria-hidden="true">/</span> 구상 후 구현</span>
-    </div>
-  </header>
+  <nav class="tool-nav" aria-label="포트폴리오 탐색">
+  <a href="/tools/">← 포트폴리오 도구로 돌아가기</a>
+  <span class="tool-language" lang="en" hidden>Tool interface in Korean</span>
+  <button type="button" hidden>다크 모드</button>
+</nav>
 
   <main class="shell" id="main">
     <section class="hero" aria-labelledby="hero-title">

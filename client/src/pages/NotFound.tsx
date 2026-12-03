@@ -1,49 +1,34 @@
-import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
-import { AlertCircle, Home } from "lucide-react";
-import { useLocation } from "wouter";
-
-export default function NotFound() {
-  const [, setLocation] = useLocation();
-
-  const handleGoHome = () => {
-    setLocation("/");
-  };
-
+import { Search } from "lucide-react";
+import {
+  currentLocale,
+  localPage,
+  type VisitorProps,
+} from "@/lib/visitorLocale";
+export default function NotFound({ locale = currentLocale() }: VisitorProps) {
+  const en = locale === "en";
   return (
-    <div className="min-h-screen w-full flex items-center justify-center bg-background">
-      <Card className="w-full max-w-lg mx-4 rounded-[var(--radius)] border-border bg-card shadow-sm">
-        <CardContent className="pt-8 pb-8 text-center">
-          <div className="flex justify-center mb-6">
-            <div className="relative">
-              <div className="absolute inset-0 bg-[var(--rose-soft)] rounded-full" />
-              <AlertCircle className="relative h-16 w-16 text-[var(--rose)]" />
-            </div>
-          </div>
-
-          <h1 className="text-6xl font-extrabold text-foreground mb-2" style={{ fontFamily: "var(--font-display)", fontWeight: 800, letterSpacing: "normal" }}>404</h1>
-
-          <h2 className="text-xl font-bold text-foreground mb-4" style={{ fontFamily: "var(--font-body)", fontWeight: 700, letterSpacing: "normal" }}>
-            Page Not Found
-          </h2>
-
-          <p className="text-muted-foreground mb-8 leading-relaxed">
-            Sorry, the page you are looking for doesn't exist.
-            <br />
-            It may have been moved or deleted.
-          </p>
-
-          <div className="flex flex-col sm:flex-row gap-3 justify-center">
-            <Button
-              onClick={handleGoHome}
-              className="bg-primary hover:bg-[var(--sage-deep)] text-primary-foreground px-6 py-2.5 rounded-[var(--radius-sm)] transition-colors duration-200"
-            >
-              <Home className="w-4 h-4 mr-2" />
-              Go Home
-            </Button>
-          </div>
-        </CardContent>
-      </Card>
-    </div>
+    <main className="site-inner visitor-page">
+      <header className="visitor-page-intro">
+        <p>404</p>
+        <h1>{en ? "Page not found" : "페이지를 찾을 수 없습니다"}</h1>
+        <p>
+          {en
+            ? "Check the address or search the portfolio for a project or tool."
+            : "주소를 확인하거나 포트폴리오에서 프로젝트와 도구를 검색해 보세요."}
+        </p>
+      </header>
+      <div className="hero-actions">
+        <a className="visitor-button primary" href={localPage(locale)}>
+          {en ? "Go to homepage" : "홈으로"}
+        </a>
+        <a
+          className="visitor-button ghost"
+          href={localPage(locale, "/search/")}
+        >
+          <Search size={16} />
+          {en ? "Search" : "검색"}
+        </a>
+      </div>
+    </main>
   );
 }

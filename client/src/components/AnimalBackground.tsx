@@ -1,4 +1,4 @@
-import type { CSSProperties } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 
 const animals = {
   cat: { sheet: "a", x: 550, y: 0, width: 500, height: 510 },
@@ -27,9 +27,29 @@ export default function AnimalBackground({
   placement,
 }: AnimalBackgroundProps) {
   const sprite = animals[animal];
+  const marker = useRef<HTMLDivElement>(null);
+  const [visible, setVisible] = useState(false);
+  useEffect(() => {
+    const target = marker.current?.closest("section") ?? marker.current;
+    if (!target || typeof IntersectionObserver === "undefined") {
+      setVisible(true);
+      return;
+    }
+    const observer = new IntersectionObserver(entries => {
+      if (entries.some(entry => entry.isIntersecting)) {
+        setVisible(true);
+        observer.disconnect();
+      }
+    });
+    observer.observe(target);
+    return () => observer.disconnect();
+  }, []);
   const style = {
     "--animal-aspect": `${sprite.width} / ${sprite.height}`,
-    "--animal-sheet": `url("${import.meta.env.BASE_URL}images/stickers/animal-sheet-${sprite.sheet}.png")`,
+    "--animal-sheet": visible
+      ? `url("${import.meta.env.BASE_URL}images/stickers/animal-sheet-${sprite.sheet}.png")`
+      : "none",
+    visibility: visible ? "visible" : "hidden",
     "--animal-sheet-width": 1536 / sprite.width,
     "--animal-sheet-height": 1024 / sprite.width,
     "--animal-offset-x": -sprite.x / sprite.width,
@@ -38,6 +58,7 @@ export default function AnimalBackground({
 
   return (
     <div
+      ref={marker}
       className={`animal-background animal-background--${placement}`}
       style={style}
       aria-hidden="true"

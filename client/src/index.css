@@ -472,3 +472,11 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Legacy profile sections fade and slide into view with JavaScript. */
+@media (prefers-reduced-motion: reduce), (scripting: none) {
+  .profile-original [style*="opacity"][style*="transform"] {
+    transform: none !important;
+    opacity: 1 !important;
+  }
+}

@@ -3,15 +3,17 @@ const CRC_TABLE = Uint32Array.from({length:256},(_,n)=>{let c=n;for(let k=0;k<8;
 export function crc32(bytes){let crc=0xffffffff;for(const b of bytes)crc=CRC_TABLE[(crc^b)&255]^(crc>>>8);return (crc^0xffffffff)>>>0;}
 export const hex = (n,width=8) => '0x'+Number(n).toString(16).toUpperCase().padStart(width,'0');
 export function entropy(bytes){if(!bytes.length)return null;const counts=new Uint32Array(256);for(const b of bytes)counts[b]++;let h=0;for(const n of counts)if(n){const p=n/bytes.length;h-=p*Math.log2(p);}return h;}
-function uimage(bytes,offset){
+function uimage(bytes,offset,budget){
   const remaining=bytes.length-offset;if(remaining<64)return {offset,type:'uImage',status:'truncated',detail:'64바이트 헤더보다 짧음'};
   const view=new DataView(bytes.buffer,bytes.byteOffset+offset,64); const size=view.getUint32(12,false);const expectedHeader=view.getUint32(4,false),expectedData=view.getUint32(24,false);
   const header=bytes.slice(offset,offset+64);header.fill(0,4,8);const actualHeader=crc32(header);const enough=size<=remaining-64;
-  const actualData=enough?crc32(bytes.subarray(offset+64,offset+64+size)):null;
+  const withinBudget=enough && size <= budget.remaining;
+  const actualData=withinBudget?crc32(bytes.subarray(offset+64,offset+64+size)):null;
+  if(withinBudget) budget.remaining-=size;
   const comp=['없음','gzip','bzip2','LZMA','LZO','LZ4','Zstd'][bytes[offset+31]]||`알 수 없음 (${bytes[offset+31]})`;
   const rawName=bytes.subarray(offset+32,offset+64);const zero=rawName.indexOf(0);const name=new TextDecoder().decode(zero<0?rawName:rawName.subarray(0,zero));
-  return {offset,type:'uImage',status:!enough?'truncated':actualHeader===expectedHeader&&actualData===expectedData?'checksum-ok':'checksum-mismatch',
-    detail:!enough?'선언한 데이터 길이보다 파일이 짧음':actualHeader===expectedHeader&&actualData===expectedData?'헤더·데이터 CRC32 일치':'헤더 또는 데이터 CRC32 불일치',
+  return {offset,type:'uImage',status:!enough?'truncated':!withinBudget?'checksum-deferred':actualHeader===expectedHeader&&actualData===expectedData?'checksum-ok':'checksum-mismatch',
+    detail:!enough?'선언한 데이터 길이보다 파일이 짧음':!withinBudget?'누적 검사 한도로 데이터 CRC32 미검증':actualHeader===expectedHeader&&actualData===expectedData?'헤더·데이터 CRC32 일치':'헤더 또는 데이터 CRC32 불일치',
     fields:{name,payloadSize:size,payloadOffset:offset+64,endOffset:offset+64+size,timestamp:view.getUint32(8,false),load:hex(view.getUint32(16,false)),entry:hex(view.getUint32(20,false)),os:bytes[offset+28],arch:bytes[offset+29],imageType:bytes[offset+30],compression:comp,expectedHeader:hex(expectedHeader),actualHeader:hex(actualHeader),expectedData:hex(expectedData),actualData:actualData===null?'검증 불가':hex(actualData)}};
 }
 function squashfs(bytes,offset){
@@ -23,7 +25,8 @@ function squashfs(bytes,offset){
   return {offset,type:'SquashFS',status,detail:status==='header-plausible'?'v4.0 슈퍼블록 필드·크기 확인':!version?'v4.0 이외 형식은 상세 검사하지 않음':!fits?'bytes_used가 파일 범위를 벗어남':'블록 크기 또는 압축 ID 확인 필요',fields:{version:`${major}.${minor}`,inodes:v.getUint32(4,true),blockSize:block,blockLog:log,bytesUsed:used.toString(),compression:['','zlib','LZMA','LZO','XZ','LZ4','Zstd'][comp]||`알 수 없음 (${comp})`,timestamp:v.getUint32(8,true)}};
 }
 export function inspectFirmware(bytes,options={}){
-  const findings=[];let totalMatches=0;const maxMatches=options.maxMatches??300;
+  const findings=[];let totalMatches=0;const maxMatches=Math.min(300,options.maxMatches??300);
+  const crcBudget={remaining:Math.min(bytes.length, options.maxCrcBytes ?? bytes.length)};
   for(let i=0;i<bytes.length;i++){
     let type='';const b=bytes[i];
     if(b===0x27&&bytes[i+1]===0x05&&bytes[i+2]===0x19&&bytes[i+3]===0x56)type='uImage';
@@ -31,7 +34,7 @@ export function inspectFirmware(bytes,options={}){
     else if(b===0x7f&&bytes[i+1]===0x45&&bytes[i+2]===0x4c&&bytes[i+3]===0x46)type='ELF';
     else if(b===0x1f&&bytes[i+1]===0x8b&&bytes[i+2]===8)type='gzip';
     if(!type)continue;totalMatches++;if(findings.length>=maxMatches)continue;
-    findings.push(type==='uImage'?uimage(bytes,i):type==='SquashFS'?squashfs(bytes,i):{offset:i,type,status:'signature',detail:'시그니처 후보. 내부 구조는 검사하지 않음'});
+    findings.push(type==='uImage'?uimage(bytes,i,crcBudget):type==='SquashFS'?squashfs(bytes,i):{offset:i,type,status:'signature',detail:'시그니처 후보. 내부 구조는 검사하지 않음'});
   }
   const windowSize=Math.max(4096,Math.ceil(bytes.length/256));const windows=[];
   for(let i=0;i<bytes.length;i+=windowSize)windows.push({offset:i,size:Math.min(windowSize,bytes.length-i),entropy:entropy(bytes.subarray(i,i+windowSize))});

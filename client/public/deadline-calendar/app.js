@@ -214,12 +214,6 @@ byId('reference-month').addEventListener('click', () => {
   month = sampleMonth;
   renderCalendar();
 });
-byId('theme').addEventListener('click', event => {
-  const dark = document.documentElement.dataset.theme !== 'dark';
-  document.documentElement.dataset.theme = dark ? 'dark' : 'light';
-  event.currentTarget.textContent = dark ? '라이트 모드' : '다크 모드';
-  event.currentTarget.setAttribute('aria-pressed', String(dark));
-});
 byId('hide-completed').addEventListener('click', event => {
   hideCompleted = !hideCompleted;
   event.currentTarget.textContent = hideCompleted ? '완료 보이기' : '완료 숨기기';

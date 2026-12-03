@@ -1,13 +1,34 @@
-const API_URL =
-  import.meta.env.VITE_API_URL || "https://portfolio-8ihh.onrender.com";
+// The server build serves /api on this origin. Static hosting has no default API.
+export function resolveApiOrigin(configured: string | undefined, staticSite: boolean): string | null {
+  if (staticSite) return null;
+  const value = configured?.trim();
+  if (!value) return "";
+  if (value === "/") return "";
+  try {
+    const endpoint = new URL(value);
+    const loopback = ["localhost", "127.0.0.1", "[::1]"].includes(endpoint.hostname);
+    if (
+      (endpoint.protocol !== "https:" && !(loopback && endpoint.protocol === "http:")) ||
+      endpoint.username || endpoint.password || endpoint.pathname !== "/" ||
+      endpoint.search || endpoint.hash
+    ) return null;
+    return endpoint.origin;
+  } catch {
+    return null;
+  }
+}
+
+const API_ORIGIN = resolveApiOrigin(import.meta.env.VITE_API_URL, import.meta.env.VITE_STATIC_SITE === "true");
+export const authEnabled = import.meta.env.VITE_STATIC_SITE !== "true" && API_ORIGIN !== null;
 
 export type UserRole = "admin" | "sekurity" | "whs";
 export type FileProtection = "sekurity" | "whs" | "admin" | false;
 
 const ROLES: UserRole[] = ["admin", "sekurity", "whs"];
 
-export const buildApiUrl = (path: string) => {
-  return `${API_URL}${path.startsWith("/") ? path : `/${path}`}`;
+export const buildApiUrl = (path: `/api/${string}`) => {
+  if (API_ORIGIN === null) throw new Error("Authentication is unavailable on this site");
+  return `${API_ORIGIN}${path}`;
 };
 
 const isUserRole = (role: unknown): role is UserRole => {
@@ -18,11 +39,13 @@ export const login = async (
   username: string,
   password: string
 ): Promise<{ role: UserRole } | null> => {
+  if (!authEnabled) return null;
   try {
     const res = await fetch(buildApiUrl("/api/login"), {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       credentials: "include",
+      redirect: "error",
       body: JSON.stringify({ username, password }),
     });
     if (!res.ok) return null;
@@ -39,9 +62,11 @@ export const verifyAuth = async (): Promise<{
   role?: UserRole;
   username?: string;
 } | null> => {
+  if (!authEnabled) return { valid: false };
   try {
     const res = await fetch(buildApiUrl("/api/verify"), {
       credentials: "include",
+      redirect: "error",
     });
     if (!res.ok) return { valid: false };
     const data = await res.json();
@@ -56,9 +81,11 @@ export const verifyAuth = async (): Promise<{
 };
 
 export const logout = async () => {
+  if (!authEnabled) return;
   try {
     await fetch(buildApiUrl("/api/logout"), {
       credentials: "include",
+      redirect: "error",
       method: "POST",
     });
   } catch {
@@ -79,7 +106,8 @@ export const canAccess = (
 };
 
 export const getCachedRole = (): UserRole | null => {
-  return sessionStorage.getItem("cached_role") as UserRole | null;
+  const role = sessionStorage.getItem("cached_role");
+  return isUserRole(role) ? role : null;
 };
 
 export const setCachedRole = (role: UserRole | null) => {

@@ -1,9 +1,10 @@
 import { Link } from "wouter";
 import { ArrowRight, Clapperboard, Film } from "lucide-react";
 import { demos, type Demo } from "@/data/demos";
+import { projectAssetUrl } from "@/lib/projectMedia";
 
 function DemoThumbnail({ demo }: { demo: Demo }) {
-  const thumbnail = demo.thumbnail?.trim() || demo.mainVideo?.thumbnail?.trim();
+  const thumbnail = projectAssetUrl(demo.thumbnail) || projectAssetUrl(demo.mainVideo?.thumbnail);
 
   return (
     <div

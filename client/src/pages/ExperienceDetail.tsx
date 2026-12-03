@@ -6,6 +6,7 @@ import { Link, useParams } from "wouter";
 import { motion } from "framer-motion";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { useProjects } from "@/data/projects";
+import { projectAssetUrl } from "@/lib/projectMedia";
 import { findExperience } from "@/lib/experienceNavigation";
 import PageTransition from "@/components/PageTransition";
 
@@ -15,6 +16,7 @@ export default function ExperienceDetail() {
   const [loading, setLoading] = useState(true);
   const projects = useProjects();
   const relatedProject = projects.find(project => project.id === exp?.projectId);
+  const websiteHref = projectAssetUrl(exp?.website?.href);
 
   useEffect(() => {
     window.scrollTo({ top: 0, left: 0, behavior: "instant" });
@@ -102,9 +104,9 @@ export default function ExperienceDetail() {
           >
             {exp.title}
           </h1>
-          {exp.website && (
+          {exp.website && websiteHref && (
             <a
-              href={exp.website.href}
+              href={websiteHref}
               target="_blank"
               rel="noopener noreferrer"
               className="btn-outline mt-2 mb-4"

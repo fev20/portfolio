@@ -3,8 +3,8 @@
     "id": "cors-misconfiguration",
     "number": "01",
     "category": "Security Research",
-    "title": "CORS Misconfiguration 분석",
-    "description": "",
+    "title": "CORS 설정과 웹 접근 경계",
+    "description": "웹 서비스의 CORS 설정이 다른 출처에서 응답을 읽을 수 있는 범위에 어떤 영향을 주는지 조사했습니다.",
     "tags": [
       "CORS",
       "Web Security",
@@ -16,14 +16,16 @@
     },
     "color": "#64ffda",
     "files": [],
-    "hasRestrictedFiles": true
+    "hasRestrictedFiles": true,
+    "titleEn": "CORS configuration and browser access",
+    "descriptionEn": "Studied how a web service’s CORS configuration affects which other origins can read its responses."
   },
   {
     "id": "atm-skimming",
     "number": "02",
     "category": "Security Research",
-    "title": "ATM Skimming 분석",
-    "description": "",
+    "title": "ATM 스키밍과 카드 정보 보호",
+    "description": "ATM에서 카드 정보가 노출되는 문제를 하드웨어 보안 관점에서 조사하고 분석 보고서로 정리했습니다.",
     "tags": [
       "ATM Skimming",
       "Hardware Security",
@@ -40,14 +42,16 @@
         "url": "/files/ATM_Skimming.pdf",
         "protection": false
       }
-    ]
+    ],
+    "titleEn": "ATM skimming and payment card security",
+    "descriptionEn": "Examined payment card exposure at ATMs from a hardware security perspective and documented the findings in a report."
   },
   {
     "id": "crypto-contest",
     "number": "03",
     "category": "Security Research",
-    "title": "암호 분석 경진대회 참가",
-    "description": "",
+    "title": "암호 분석 경진대회",
+    "description": "대회에 참가해 주어진 암호 문제를 분석하는 경험을 쌓았습니다.",
     "tags": [
       "Cryptography",
       "Contest",
@@ -58,14 +62,16 @@
       "report": ""
     },
     "color": "#64ffda",
-    "files": []
+    "files": [],
+    "titleEn": "Cryptanalysis competition",
+    "descriptionEn": "Participated in a cryptanalysis competition focused on reasoning about given cryptographic problems."
   },
   {
     "id": "bug-bounty-research",
     "number": "04",
     "category": "Security Research",
-    "title": "Bug Bounty Research",
-    "description": "",
+    "title": "웹 보안과 버그 바운티 조사",
+    "description": "웹 보안 연구의 한 주제로 버그 바운티 프로그램을 조사했습니다.",
     "tags": [
       "Bug Bounty",
       "Web Security",
@@ -87,14 +93,16 @@
         "name": "Research",
         "files": []
       }
-    ]
+    ],
+    "titleEn": "Web security and bug bounty research",
+    "descriptionEn": "Explored bug bounty programs as a topic within web security research."
   },
   {
     "id": "msg-ctf",
     "number": "01",
     "category": "CTF & Security Activities",
     "title": "msg CTF 참가",
-    "description": "",
+    "description": "웹 보안을 주제로 다룬 msg CTF에 참가했습니다.",
     "tags": [
       "CTF",
       "msg CTF",
@@ -105,14 +113,16 @@
       "report": ""
     },
     "color": "#38BDF8",
-    "files": []
+    "files": [],
+    "titleEn": "msg CTF",
+    "descriptionEn": "Participated in msg CTF, with web security recorded as a focus of the activity."
   },
   {
     "id": "sejong-hacktheon",
     "number": "02",
     "category": "CTF & Security Activities",
-    "title": "세종 핵테온 2025",
-    "description": "",
+    "title": "2025 세종 핵테온 풀이 기록",
+    "description": "2025년 세종 핵테온에 참가했습니다. 공개 풀이 기록에서 당시 문제를 어떻게 다뤘는지 볼 수 있습니다.",
     "tags": [
       "CTF",
       "Hackathon",
@@ -129,14 +139,16 @@
         "url": "/files/Write_up/Sejong_Hackathon1.pdf",
         "protection": false
       }
-    ]
+    ],
+    "titleEn": "2025 Sejong HackTheon write-up",
+    "descriptionEn": "Took part in Sejong HackTheon in 2025. The public write-up records work on the competition problems."
   },
   {
     "id": "chungcheong-contest",
     "number": "03",
     "category": "CTF & Security Activities",
     "title": "충청권 사이버보안 경진대회",
-    "description": "",
+    "description": "충청권 사이버보안 경진대회에 참가해 문제 풀이를 문서로 남겼습니다.",
     "tags": [
       "CTF",
       "사이버보안",
@@ -153,14 +165,16 @@
         "url": "/files/Write_up/Chungcheong_Contest.pdf",
         "protection": false
       }
-    ]
+    ],
+    "titleEn": "Chungcheong cybersecurity competition",
+    "descriptionEn": "Documented problem-solving work from the Chungcheong regional cybersecurity competition."
   },
   {
     "id": "kuctf",
     "number": "04",
     "category": "CTF & Security Activities",
-    "title": "KUCTF",
-    "description": "",
+    "title": "KUCTF 풀이 기록",
+    "description": "KUCTF 참가 과정에서 작성한 문제 풀이 기록을 공개했습니다.",
     "tags": [
       "CTF",
       "KUCTF",
@@ -177,14 +191,16 @@
         "url": "/files/Write_up/KUCTF.pdf",
         "protection": false
       }
-    ]
+    ],
+    "titleEn": "KUCTF write-up",
+    "descriptionEn": "Published a write-up from participation in KUCTF."
   },
   {
     "id": "sejong-hacktheon-2026",
     "number": "05",
     "category": "CTF & Security Activities",
-    "title": "세종 핵테온 2026",
-    "description": "",
+    "title": "2026 세종 핵테온 풀이 기록",
+    "description": "2026년 세종 핵테온에 참가해 풀이를 정리했습니다. 전년도 참가 기록과 구분해 읽을 수 있습니다.",
     "tags": [
       "CTF",
       "Hackathon",
@@ -201,14 +217,16 @@
         "url": "/files/Write_up/Sejong_Hackathon2.pdf",
         "protection": false
       }
-    ]
+    ],
+    "titleEn": "2026 Sejong HackTheon write-up",
+    "descriptionEn": "Documented the 2026 Sejong HackTheon problems in a separate write-up from the 2025 event."
   },
   {
     "id": "sekurity-activity",
     "number": "01",
     "category": "Security Education",
-    "title": "seKUrity 활동",
-    "description": "seKUrity 소속 멘토들만 확인할 수 있는 파일입니다.",
+    "title": "seKUrity 보안 소모임 활동",
+    "description": "교내 보안 소모임 seKUrity에서 웹 보안·CTF·하드웨어 보안을 공부하고 멘토로 참여했습니다.",
     "tags": [
       "seKUrity",
       "Security Club",
@@ -220,14 +238,16 @@
     },
     "color": "#A855F7",
     "files": [],
+    "titleEn": "Learning and mentoring at seKUrity",
+    "descriptionEn": "Studied web security, CTFs and hardware security at the campus security club seKUrity and later participated as a mentor.",
     "hasRestrictedFiles": true
   },
   {
     "id": "web-vuln-education",
     "number": "02",
     "category": "Security Education",
-    "title": "신입부원 웹 취약점 교육",
-    "description": "seKUrity에서 신입부원에게 XSS를 교육했던 자료입니다.",
+    "title": "신입 부원을 위한 XSS 수업",
+    "description": "seKUrity 신입 부원에게 웹페이지의 입력 데이터와 스크립트 실행 경계를 설명하는 XSS 수업을 진행했습니다.",
     "tags": [
       "Web Security",
       "Education",
@@ -244,14 +264,16 @@
         "url": "/files/XSS.pdf",
         "protection": false
       }
-    ]
+    ],
+    "titleEn": "Teaching XSS to new club members",
+    "descriptionEn": "Taught new seKUrity members about cross-site scripting and the boundary between page data and executable script."
   },
   {
     "id": "crypto-study",
     "number": "03",
     "category": "Security Education",
     "title": "암호학 스터디 발표",
-    "description": "",
+    "description": "암호학 스터디에서 발표한 주제를 공개 발표 자료로 정리했습니다.",
     "tags": [
       "Cryptography",
       "Study",
@@ -269,14 +291,16 @@
         "protection": false
       }
     ],
-    "hasRestrictedFiles": true
+    "hasRestrictedFiles": true,
+    "titleEn": "Cryptography study presentation",
+    "descriptionEn": "Prepared and shared presentation material from a cryptography study group."
   },
   {
     "id": "sekurity-seminar",
     "number": "04",
     "category": "Security Education",
-    "title": "제6회 seKUrity 보안 세미나 발표",
-    "description": "",
+    "title": "제6회 seKUrity 보안 세미나",
+    "description": "제6회 seKUrity 보안 세미나에서 발표했습니다. 발표에 사용한 공개 자료를 함께 볼 수 있습니다.",
     "tags": [
       "Seminar",
       "Presentation",
@@ -296,14 +320,16 @@
         "url": "/files/seminar.pdf",
         "protection": false
       }
-    ]
+    ],
+    "titleEn": "Sixth seKUrity security seminar",
+    "descriptionEn": "Presented at the sixth seKUrity security seminar. The public slides accompany the talk."
   },
   {
     "id": "WHS",
     "number": "05",
     "category": "Security Education",
-    "title": "화이트햇 스쿨 4기",
-    "description": "",
+    "title": "화이트햇 스쿨 4기 교육",
+    "description": "화이트햇 스쿨 4기 교육생으로 선발되어 사이버보안 실무 교육에 참여했습니다.",
     "tags": [
       "WHS",
       "Cyber Security",
@@ -335,50 +361,56 @@
         "name": "보안운영관리/인프라/컨설팅",
         "files": []
       }
-    ]
+    ],
+    "titleEn": "WhiteHat School, fourth cohort",
+    "descriptionEn": "Joined the fourth cohort of WhiteHat School for practical cybersecurity training."
   },
   {
     "id": "sekurity-homepage",
     "number": "01",
     "category": "Interactive Web Projects",
-    "title": "seKUrity 홈페이지 개발",
-    "description": "",
+    "title": "seKUrity 소모임 홈페이지",
+    "description": "교내 보안 소모임의 홈페이지 개발 프로젝트에 참여했습니다. 사용 기술로 Node.js를 기록했습니다.",
     "tags": [
       "Web Development",
       "node.js",
       "seKUrity"
     ],
     "links": {
-      "github": "https://github.com/kku-seKUrity/seku_homePage.git",
+      "github": "",
       "report": ""
     },
     "color": "#EC4899",
-    "files": []
+    "files": [],
+    "titleEn": "seKUrity club website",
+    "descriptionEn": "Participated in the campus security club’s website project, which lists Node.js in its technology stack."
   },
   {
     "id": "portfolio-site",
     "number": "02",
     "category": "Interactive Web Projects",
-    "title": "React 포트폴리오 사이트 제작",
-    "description": "",
+    "title": "React 포트폴리오 제작",
+    "description": "보안 연구·교육·개발 기록과 브라우저 도구를 연결하는 포트폴리오를 React와 TypeScript로 구성했습니다.",
     "tags": [
       "React",
       "TypeScript",
       "Portfolio"
     ],
     "links": {
-      "github": "https://github.com/fev20",
+      "github": "https://github.com/fev20/portfolio",
       "report": ""
     },
     "color": "#EC4899",
-    "files": []
+    "files": [],
+    "titleEn": "Building this React portfolio",
+    "descriptionEn": "Built a React and TypeScript portfolio connecting security research, teaching, development work and browser tools."
   },
   {
     "id": "escape-room",
     "number": "03",
     "category": "Interactive Web Projects",
-    "title": "React 방탈출 게임 제작",
-    "description": "",
+    "title": "React 방탈출 게임",
+    "description": "React와 JavaScript로 방탈출 형식의 웹 게임을 만드는 프로젝트에 참여했습니다.",
     "tags": [
       "CTF",
       "React",
@@ -386,18 +418,20 @@
       "Game"
     ],
     "links": {
-      "github": "https://github.com/minsuk330/room-escape.git",
+      "github": "",
       "report": ""
     },
     "color": "#EC4899",
-    "files": []
+    "files": [],
+    "titleEn": "React escape-room game",
+    "descriptionEn": "Participated in a React and JavaScript web game built around an escape-room format."
   },
   {
     "id": "balloon-ride",
     "number": "04",
     "category": "Interactive Web Projects",
-    "title": "Balloon Ride",
-    "description": "",
+    "title": "Balloon Ride 팀 게임",
+    "description": "React와 JavaScript를 사용한 팀 게임 프로젝트입니다. 팀 저장소에서 프로젝트 구조를 확인할 수 있습니다.",
     "tags": [
       "React",
       "JavaScript",
@@ -405,18 +439,20 @@
       "Team Project"
     ],
     "links": {
-      "github": "https://github.com/soooonho/balloonride.git",
+      "github": "https://github.com/KKUKUKEY/balloonride",
       "report": ""
     },
     "color": "#EC4899",
-    "files": []
+    "files": [],
+    "titleEn": "Balloon Ride team game",
+    "descriptionEn": "A team game built with React and JavaScript. The team’s repository contains the project structure."
   },
   {
     "id": "embediz-research-website",
     "number": "05",
     "category": "Interactive Web Projects",
     "title": "Embediz 연구팀 웹사이트 기획·제작",
-    "description": "임베디드 보안 연구팀 Embediz의 프로젝트, 구성원, 연구 기록과 시연 영상을 공개하기 위해 기획·제작하고 GitHub Pages로 배포한 웹사이트입니다.",
+    "description": "팀의 연구 기록과 시연을 외부에서 읽을 수 있도록 프로젝트별 페이지와 구성원 소개를 기획하고 GitHub Pages에 배포했습니다.",
     "period": "2026.11",
     "status": "공개 완료",
     "tags": [
@@ -467,14 +503,16 @@
           "Google Search Console 소유권 확인"
         ]
       }
-    ]
+    ],
+    "titleEn": "Designing the Embediz research website",
+    "descriptionEn": "Designed project pages and contributor profiles and published them on GitHub Pages so readers can follow the team’s research and demonstrations."
   },
   {
     "id": "fault-injection",
     "number": "01",
     "category": "Embedded & Hardware Security",
-    "title": "Fault Injection 연구",
-    "description": "",
+    "title": "결함 주입과 하드웨어 보안 연구",
+    "description": "하드웨어 보안에서 전압 변화와 결함 주입을 연구 주제로 다뤘습니다.",
     "tags": [
       "Fault Injection",
       "Voltage Glitching",
@@ -485,18 +523,20 @@
       "report": ""
     },
     "color": "#FB923C",
-    "files": []
+    "files": [],
+    "titleEn": "Fault injection and hardware security",
+    "descriptionEn": "Explored fault injection and voltage variation as hardware security research topics."
   },
   {
     "id": "andlab-android-hardware",
     "number": "02",
     "category": "Embedded & Hardware Security",
-    "title": "안드로이드 하드웨어 구조 연구",
-    "description": "AND-LAB에서 안드로이드 기기의 하드웨어와 부팅·보안 구조를 조사하고, 파인폰 기반 하드웨어 변경을 준비하는 프로젝트입니다.",
+    "title": "AND-LAB 안드로이드 하드웨어 조사",
+    "description": "하드웨어 담당으로 안드로이드 기기의 부팅 구조와 파인폰 실험 환경을 조사했습니다. 개인 참여는 2026년 11월 25일에 마쳤습니다.",
     "organization": "AND-LAB",
     "role": "하드웨어 담당",
-    "period": "2026.10 — 현재",
-    "status": "진행 중",
+    "period": "2026.10 — 2026.11.25",
+    "status": "개인 참여 종료",
     "tags": [
       "Android",
       "Hardware Security",
@@ -505,7 +545,8 @@
     ],
     "links": {
       "github": "",
-      "report": ""
+      "report": "",
+      "site": "https://wtcyj.github.io/and-lab/"
     },
     "color": "#FB923C",
     "files": [],
@@ -513,7 +554,7 @@
       {
         "title": "프로젝트 소개",
         "paragraphs": [
-          "안드로이드 기기의 하드웨어 구성과 소프트웨어 실행 과정이 어떻게 연결되는지 이해하고, 프로젝트에 필요한 하드웨어 변경과 실험 환경을 준비하는 연구 활동입니다."
+          "안드로이드 하드웨어 구성과 소프트웨어 실행 과정의 관계를 조사하고, 하드웨어 실험을 위한 기초 자료를 정리했습니다."
         ]
       },
       {
@@ -525,7 +566,7 @@
         ]
       },
       {
-        "title": "현재 진행 내용",
+        "title": "참여 기간 조사 내용",
         "items": [
           "안드로이드 기기의 주요 하드웨어 구성 요소 학습·조사",
           "부트로더와 커널을 포함한 부팅 구조 조사",
@@ -533,14 +574,16 @@
           "파인폰 기반 하드웨어 변경을 위한 기초 조사와 실험 준비"
         ]
       }
-    ]
+    ],
+    "titleEn": "Android hardware research at AND-LAB",
+    "descriptionEn": "Researched the Android boot path and a potential PinePhone experiment setup as the hardware contributor. My participation ended on 25 November 2026."
   },
   {
     "id": "vice-president",
     "number": "01",
     "category": "Leadership & Community",
-    "title": "제5세대 부회장",
-    "description": "",
+    "title": "코딩 동아리 제5세대 부회장",
+    "description": "제5세대 부회장으로 교내 코딩 동아리 운영에 참여했습니다.",
     "tags": [
       "Leadership",
       "Club",
@@ -551,14 +594,16 @@
       "report": ""
     },
     "color": "#FACC15",
-    "files": []
+    "files": [],
+    "titleEn": "Coding club vice president, fifth term",
+    "descriptionEn": "Served on the campus coding club’s fifth leadership team as vice president."
   },
   {
     "id": "pentest-collaboration",
     "number": "02",
     "category": "Leadership & Community",
-    "title": "웹 모의해킹 프로젝트 협업",
-    "description": "",
+    "title": "웹 보안 점검 프로젝트 협업",
+    "description": "웹 서비스 보안 점검을 주제로 한 팀 프로젝트에 참여했습니다.",
     "tags": [
       "Collaboration",
       "Web Hacking",
@@ -569,14 +614,16 @@
       "report": ""
     },
     "color": "#FACC15",
-    "files": []
+    "files": [],
+    "titleEn": "Collaborative web security assessment",
+    "descriptionEn": "Collaborated on a team project focused on web application security assessment."
   },
   {
     "id": "whs-class-lead",
     "number": "03",
     "category": "Leadership & Community",
-    "title": "화이트햇 스쿨 반장, PM",
-    "description": "",
+    "title": "화이트햇 스쿨 반장·PM",
+    "description": "화이트햇 스쿨 4기에서 교육생 대표와 프로젝트 매니저 역할을 맡았습니다.",
     "tags": [
       "Leadership",
       "Communication",
@@ -587,6 +634,8 @@
       "report": ""
     },
     "color": "#FACC15",
-    "files": []
+    "files": [],
+    "titleEn": "WhiteHat School class representative and PM",
+    "descriptionEn": "Served as class representative and project manager in the fourth WhiteHat School cohort."
   }
 ]

@@ -2,6 +2,7 @@ import { useParams } from "wouter";
 import { FileText } from "lucide-react";
 import { useLocation } from "wouter";
 import { nowActivities } from "@/data/portfolio";
+import { projectAssetUrl } from "@/lib/projectMedia";
 
 export default function ActivityDetail() {
   const params = useParams<{ category: string; item: string }>();
@@ -108,7 +109,7 @@ export default function ActivityDetail() {
           {/* 이미지 */}
           {item.content?.images && item.content.images.length > 0 && (
             <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
-              {item.content.images.map((src, i) => (
+              {item.content.images.map(projectAssetUrl).filter(Boolean).map((src, i) => (
                 <img
                   key={i}
                   src={src}
@@ -123,10 +124,12 @@ export default function ActivityDetail() {
           {/* 파일 */}
           {item.content?.files && item.content.files.length > 0 && (
             <div className="mt-6 space-y-2">
-              {item.content.files.map((file, i) => (
-                <button
+              {item.content.files.map(file => ({ ...file, href: projectAssetUrl(file.url) })).filter(file => file.href).map((file, i) => (
+                <a
                     key={i}
-                    onClick={() => window.open(file.url, "_blank", "noopener,noreferrer")}
+                    href={file.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="flex items-center gap-3 px-4 py-2.5 rounded-[var(--radius-sm)] transition-all duration-200 w-full text-left"
                     style={{
                     background: "var(--sage-soft)",
@@ -152,7 +155,7 @@ export default function ActivityDetail() {
                     >
                     {file.name}
                     </span>
-                </button>
+                </a>
                 ))}
             </div>
           )}

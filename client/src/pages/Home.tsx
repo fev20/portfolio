@@ -1,10 +1,8 @@
-// Home.tsx — 메인 포트폴리오 페이지
-// Warm paper layout with sidebar navigation.
-
-import { useState, useCallback, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import LoadingScreen from "@/components/LoadingScreen";
-import HeroSection from "@/components/sections/HeroSection";
+import { useEffect } from "react";
+import { currentLocale, type VisitorProps } from "@/lib/visitorLocale";
+import VisitorHero from "@/components/VisitorHero";
+import FeaturedWork from "@/components/FeaturedWork";
+import EnglishProfile from "@/components/EnglishProfile";
 import AboutSection from "@/components/sections/AboutSection";
 import SkillsSection from "@/components/sections/SkillsSection";
 import ProjectsSection from "@/components/sections/ProjectsSection";
@@ -14,56 +12,46 @@ import DemosSection from "@/components/sections/DemosSection";
 import AiDevelopmentSection from "@/components/sections/AiDevelopmentSection";
 import ContactSection from "@/components/sections/ContactSection";
 
-export default function Home() {
-  const [loaded, setLoaded] = useState(false);
-
-  const handleLoadComplete = useCallback(() => {
-    setLoaded(true);
-  }, []);
-
+export default function Home({ locale = currentLocale() }: VisitorProps) {
   useEffect(() => {
-    if (!loaded) return;
-    const hasPendingScroll = Boolean(sessionStorage.getItem("pendingScroll"));
-    window.dispatchEvent(new Event("portfolio:ready"));
-    if (!hasPendingScroll && new URLSearchParams(window.location.search).get("section") === "ai-development") {
-      document.getElementById("ai-development")?.scrollIntoView({ behavior: "instant" });
+    let pending = "";
+    try {
+      pending = sessionStorage.getItem("pendingScroll") ?? "";
+      sessionStorage.removeItem("pendingScroll");
+    } catch {
+      /* Storage can be disabled. */
     }
-  }, [loaded]);
-
+    const section =
+      window.location.hash.slice(1) ||
+      new URLSearchParams(location.search).get("section") ||
+      pending;
+    const frame = window.requestAnimationFrame(() => {
+      if (section)
+        document
+          .getElementById(section)
+          ?.scrollIntoView({ behavior: "instant" });
+      window.dispatchEvent(new Event("portfolio:ready"));
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, []);
   return (
-    <div
-      className="min-h-screen"
-      style={{ background: "var(--paper)", color: "var(--ink)" }}
-    >
-      {/* Loading screen */}
-      <LoadingScreen onComplete={handleLoadComplete} />
-
-      {/* Main content */}
-      <AnimatePresence>
-        {loaded && (
-          <motion.div
-            key="main"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.8 }}
-          >
-            {/* Main content — no top Navbar, sidebar handles navigation */}
-            <main className="relative pb-28 sm:pb-16 lg:pb-0" style={{ zIndex: 1 }}>
-              <div id="hero">
-                <HeroSection />
-              </div>
-              <AboutSection />
-              <SkillsSection />
-              <ProjectsSection />
-              <ExperienceSection />
-              <EducationSection />
-              <DemosSection />
-              <AiDevelopmentSection />
-              <ContactSection />
-            </main>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </div>
+    <main className="visitor-home">
+      <VisitorHero locale={locale} />
+      <FeaturedWork locale={locale} />
+      {locale === "en" ? (
+        <EnglishProfile />
+      ) : (
+        <div className="profile-original">
+          <AboutSection />
+          <SkillsSection />
+          <ProjectsSection />
+          <ExperienceSection />
+          <EducationSection />
+          <DemosSection />
+          <AiDevelopmentSection />
+          <ContactSection />
+        </div>
+      )}
+    </main>
   );
 }

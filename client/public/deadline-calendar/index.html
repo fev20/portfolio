@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko" data-theme="light">
+<html data-tool="calendar" lang="ko" data-theme="light">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,14 +8,15 @@
   <title>마감달력 데모</title>
   <link rel="stylesheet" href="./style.css?v=3">
   <script type="module" src="./app.js?v=2"></script>
+  <link rel="stylesheet" href="../tool-ui/nav.css">
+  <script defer src="../tool-ui/nav.js"></script>
 </head>
 <body>
-  <header class="topbar">
-    <div class="topbar-inner">
-      <a class="return-link" href="../?section=ai-development">← 포트폴리오</a>
-      <button type="button" class="theme-button button" id="theme" aria-pressed="false">다크 모드</button>
-    </div>
-  </header>
+  <nav class="tool-nav" aria-label="포트폴리오 탐색">
+  <a href="/tools/">← 포트폴리오 도구로 돌아가기</a>
+  <span class="tool-language" lang="en" hidden>Tool interface in Korean</span>
+  <button id="theme" type="button" hidden>다크 모드</button>
+</nav>
   <main class="workspace">
     <section class="intro" aria-labelledby="page-title">
       <span class="eyebrow">공개 데모 · 가상 일정</span>

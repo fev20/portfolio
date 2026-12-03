@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko">
+<html data-tool="rrip" lang="ko">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -10,10 +10,16 @@
 .portfolio-back { display: inline-block; margin-bottom: 16px; font-size: .875rem; font-weight: 500; line-height: 1.5; text-decoration: underline; text-underline-offset: .22em; }
 header { padding-top: 0; }
 </style>
+  <link rel="stylesheet" href="../tool-ui/nav.css">
+  <script defer src="../tool-ui/nav.js"></script>
 </head>
 <body>
+<nav class="tool-nav" aria-label="포트폴리오 탐색">
+  <a href="/tools/">← 포트폴리오 도구로 돌아가기</a>
+  <span class="tool-language" lang="en" hidden>Tool interface in Korean</span>
+  <button type="button" hidden>다크 모드</button>
+</nav>
 <main>
-<a class="portfolio-back" href="../?section=ai-development">← 포트폴리오</a>
 <header>
 <div class="source">ISCA 2010 · 논문 그림 3 재현</div>
 <h1>순차 읽기가 캐시를 비울 때</h1>
@@ -68,22 +74,49 @@ const states = document.querySelector('#states');
 const position = document.querySelector('#position');
 const initial = {'LRU':['–','–','–','–'], 'NRU':['–:1','–:1','–:1','–:1'], 'SRRIP-HP':['–:3','–:3','–:3','–:3']};
 const sequence = evidence.figure.filter(row => row.policy === 'LRU');
+function element(tag, text) {
+  const node = document.createElement(tag);
+  node.textContent = String(text);
+  return node;
+}
+
+function resultRow(label, ...cells) {
+  const row = document.createElement('tr');
+  const heading = element('th', label);
+  heading.scope = 'row';
+  row.append(heading, ...cells);
+  return row;
+}
+
 function render() {
   const index = Number(step.value);
   position.textContent = `${index} / ${sequence.length}`;
   previous.disabled = index === 0;
   next.disabled = index === sequence.length;
-  trace.innerHTML = sequence.map(row => `<span${row.step === index ? ' class="current" aria-current="step"' : ''}>${row.access}</span>`).join('');
-  states.innerHTML = policies.map(policy => {
+  trace.replaceChildren(...sequence.map(row => {
+    const access = element('span', row.access);
+    if (row.step === index) {
+      access.className = 'current';
+      access.setAttribute('aria-current', 'step');
+    }
+    return access;
+  }));
+  states.replaceChildren(...policies.map(policy => {
     const row = evidence.figure.find(item => item.step === index && item.policy === policy);
     const outcome = row ? (row.hit ? '적중' : '실패') : '대기';
-    return `<tr><th scope="row">${policy}</th><td class="${row ? (row.hit ? 'hit' : 'miss') : ''}">${outcome}</td><td class="slots">${(row ? row.state : initial[policy]).join(' · ')}</td></tr>`;
-  }).join('');
+    const result = element('td', outcome);
+    result.className = row ? (row.hit ? 'hit' : 'miss') : '';
+    const slots = element('td', (row ? row.state : initial[policy]).join(' · '));
+    slots.className = 'slots';
+    return resultRow(policy, result, slots);
+  }));
 }
 previous.addEventListener('click', () => { step.stepDown(); render(); });
 next.addEventListener('click', () => { step.stepUp(); render(); });
 step.addEventListener('input', render);
-document.querySelector('#frame-results').innerHTML = evidence.frame.map(row => `<tr><th scope="row">${row.policy}</th><td>${row.stream_misses.toLocaleString('ko-KR')} / 1,000</td><td>${row.probe_hits} / ${row.hot_lines}</td></tr>`).join('');
+document.querySelector('#frame-results').replaceChildren(...evidence.frame.map(row =>
+  resultRow(row.policy, element('td', `${row.stream_misses.toLocaleString('ko-KR')} / 1,000`),
+    element('td', `${row.probe_hits} / ${row.hot_lines}`))));
 render();
 </script>
 </body>

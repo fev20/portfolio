@@ -34,7 +34,7 @@ export default function Login() {
       setError("// 비밀번호가 올바르지 않습니다");
       setPassword("");
     } else {
-      window.location.href = "/";
+      window.location.assign(import.meta.env.BASE_URL);
     }
   };
 
@@ -192,7 +192,7 @@ export default function Login() {
         <div className="mb-6">
           <input
             type="password"
-            autoComplete="new-password"
+            autoComplete="current-password"
             value={password}
             onChange={(e) => { setPassword(e.target.value); setError(""); }}
             onKeyDown={(e) => e.key === "Enter" && handleSubmit()}

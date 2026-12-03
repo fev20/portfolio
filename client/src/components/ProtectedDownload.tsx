@@ -1,7 +1,9 @@
 import { useState, useEffect } from "react";
 import { FileText, Lock } from "lucide-react";
-import { buildApiUrl, verifyAuth, canAccess, setCachedRole, UserRole, FileProtection } from "@/utils/auth";
+import { authEnabled, buildApiUrl, verifyAuth, canAccess, setCachedRole, UserRole, FileProtection } from "@/utils/auth";
 import LoginModal from "@/components/LoginModal";
+import { Link } from "wouter";
+import { projectAssetUrl } from "@/lib/projectMedia";
 
 interface ProtectedDownloadProps {
   url: string;
@@ -21,6 +23,7 @@ export default function ProtectedDownload({
   const [accessDenied, setAccessDenied] = useState(false);
 
   useEffect(() => {
+    if (!authEnabled || !protection) return;
     verifyAuth().then((res) => {
       if (res?.valid && res.role) {
         setCachedRole(res.role as UserRole);
@@ -30,7 +33,11 @@ export default function ProtectedDownload({
         setUserRole(null);
       }
     });
-  }, []);
+  }, [protection]);
+
+  if (protection && !authEnabled) {
+    return <Link href="/request-access" className="btn-outline"><Lock size={15} /> 자료 열람 문의</Link>;
+  }
 
   const showAccessDenied = () => {
     setAccessDenied(true);
@@ -48,33 +55,38 @@ export default function ProtectedDownload({
   const getFileNameFromUrl = () => {
     try {
       const parsed = new URL(url, window.location.origin);
-      return parsed.pathname.split("/").filter(Boolean).pop() ?? filename;
+      return decodeURIComponent(parsed.pathname.split("/").filter(Boolean).pop() ?? filename);
     } catch {
       return filename;
     }
   };
 
   const downloadPublicFile = () => {
-    triggerDownload(url, filename);
+    const href = projectAssetUrl(url);
+    if (href) triggerDownload(href, filename);
   };
 
   const downloadProtectedFile = async () => {
     const protectedFileName = getFileNameFromUrl();
     const response = await fetch(
       buildApiUrl(`/api/files/${encodeURIComponent(protectedFileName)}`),
-      { credentials: "include" }
-    );
+      { credentials: "include", redirect: "error" }
+    ).catch(() => null);
 
-    if (response.status === 401) {
+    if (response?.status === 401) {
       setShowModal(true);
       return;
     }
-    if (!response.ok) {
+    if (!response?.ok) {
       showAccessDenied();
       return;
     }
 
-    const blob = await response.blob();
+    const blob = await response.blob().catch(() => null);
+    if (!blob) {
+      showAccessDenied();
+      return;
+    }
     const objectUrl = URL.createObjectURL(blob);
     triggerDownload(objectUrl, filename);
     window.setTimeout(() => URL.revokeObjectURL(objectUrl), 1000);

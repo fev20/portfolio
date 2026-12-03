@@ -32,10 +32,10 @@ export interface TokenPayload {
   role: UserRole;
 }
 
-export const loginUser = (
+export const loginUser = async (
   username: string,
   password: string
-): { token: string; role: UserRole } | null => {
+): Promise<{ token: string; role: UserRole } | null> => {
   if (
     typeof username !== "string" ||
     typeof password !== "string" ||
@@ -47,10 +47,8 @@ export const loginUser = (
 
   const normalizedUsername = username.trim().toLowerCase();
   const user = USERS.find((u) => u.username === normalizedUsername);
-  if (!user) return null;
-
-  const valid = bcrypt.compareSync(password, user.passwordHash);
-  if (!valid) return null;
+  const valid = await bcrypt.compare(password, user?.passwordHash ?? USERS[0].passwordHash);
+  if (!user || !valid) return null;
 
   const payload: TokenPayload = {
     id: user.id,
@@ -69,11 +67,15 @@ export const loginUser = (
 
 export const verifyToken = (token: string): TokenPayload | null => {
   try {
-    return jwt.verify(token, JWT_SECRET, {
+    const payload = jwt.verify(token, JWT_SECRET, {
       algorithms: ["HS256"],
       audience: JWT_AUDIENCE,
       issuer: JWT_ISSUER,
-    }) as TokenPayload;
+    });
+    if (typeof payload === "string" || !USERS.some(user =>
+      user.id === payload.id && user.role === payload.role && user.username === payload.username
+    )) return null;
+    return { id: payload.id, username: payload.username, role: payload.role };
   } catch {
     return null;
   }

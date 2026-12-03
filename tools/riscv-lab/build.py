@@ -61,6 +61,10 @@ def build(output, artifacts):
         programs.append(dict(id=name, title=title, description=description, filename=source.name,
                              source=source.read_text(), entry=entry, segments=segments, instructions=instructions, lines=lines))
     (artifacts / 'programs.json').write_text(json.dumps(programs, ensure_ascii=False, indent=2), encoding='utf-8')
+    render_page(output, programs)
+
+
+def render_page(output, programs):
     template = (ROOT / 'page.html').read_text(encoding='utf-8')
     values = {'<!-- STYLE -->': (ROOT / 'style.css').read_text(encoding='utf-8'),
               '/* ENGINE */': (ROOT / 'engine.cjs').read_text(encoding='utf-8'),
@@ -68,6 +72,14 @@ def build(output, artifacts):
               '__PROGRAMS__': json.dumps(programs, ensure_ascii=False, separators=(',', ':')).replace('<', '\\u003c')}
     for token, value in values.items():
         template = template.replace(token, value)
+    public = ROOT.parents[1] / 'client/public'
+    if output != public / 'riscv-lab/index.html':
+        # Custom output is a portable single-file lab, including its navigation.
+        template = template.replace('<link rel="stylesheet" href="../tool-ui/nav.css">',
+                                    '<style>' + (public / 'tool-ui/nav.css').read_text(encoding='utf-8') + '</style>')
+        template = template.replace('<script defer src="../tool-ui/nav.js"></script>', '')
+        template = template.replace('href="/tools/"', 'href="https://miel02.site/tools/"')
+        template = template.replace('</body>', '<script>' + (public / 'tool-ui/nav.js').read_text(encoding='utf-8') + '</script>\n</body>')
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(template, encoding='utf-8')
 
