@@ -122,7 +122,7 @@ try {
     await page.screenshot({ path: path.join(dir, key + "-en-dark.png") });
     await go("/");
     const selected = page.locator(".featured-works .featured-card");
-    assert.equal(await selected.count(), 3);
+    assert.equal(await selected.count(), 2);
     assert.match(await selected.nth(0).getAttribute("href"), /\/projects\/homecam-doom\/$/);
     assert.match(await selected.nth(1).getAttribute("href"), /\/projects\/embediz-research-website\/$/);
     await page.getByRole("link", { name: "대표작업 전체 보기", exact: true }).focus();

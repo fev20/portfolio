@@ -132,8 +132,10 @@ const toolRecords = [
 ];
 
 // Only completed public cases with evidence and a reviewed thumbnail enter either collection.
-const featuredIds = ["homecam-doom", "embediz-research-website", "source-code-atlas", "riscv-lab", "rrip-reproduction"];
-const homeFeaturedIds = ["homecam-doom", "embediz-research-website", "rrip-reproduction"];
+const featuredIds = ["homecam-doom", "embediz-research-website"];
+const homeFeaturedIds = featuredIds;
+// Keep existing case thumbnails independent of the featured selection.
+const thumbnailIds = [...featuredIds, "source-code-atlas", "riscv-lab", "rrip-reproduction"];
 const caseFields = ["role", "period", "status", "evidence", "problem", "technology", "process", "result", "limitation", "nextStep", "contribution", "aiUse"];
 
 export function getCatalog(locale = "ko") {
@@ -153,7 +155,7 @@ export function getCatalog(locale = "ko") {
       downloads: downloads.filter(download => download.owner === record.id),
     };
     if (record.demoId) item.demoHref = "/demos/" + encodeURIComponent(record.demoId) + "/";
-    if (featuredIds.includes(record.id)) item.image = "/images/featured/" + record.id + ".webp";
+    if (thumbnailIds.includes(record.id)) item.image = "/images/featured/" + record.id + ".webp";
     for (const field of caseFields) if (record[field]) item[field] = record[field][locale];
     if (kind === "tool") item.actionHref = "/" + record.id + "/" + (locale === "en" ? "?lang=en" : "");
     return item;

@@ -9,7 +9,7 @@ const dictionaries = {
       "miel | 보안 포트폴리오",
       "컴퓨터공학과 보안을 공부하는 miel의 프로젝트, 실습 도구와 연구 기록입니다.",
     ],
-    ["featured/", "대표 작업 | miel", "홈캠 DOOM 포팅, 연구팀 웹사이트와 브라우저 도구의 결과·출처를 살펴보세요."],
+    ["featured/", "대표 작업 | miel", "홈캠 DOOM 포팅과 Embediz 연구팀 웹사이트의 결과·출처를 살펴보세요."],
     [
       "projects/",
       "프로젝트 | miel",
@@ -32,7 +32,7 @@ const dictionaries = {
       "miel | Security portfolio",
       "Projects, browser tools and research notes from miel, a computer engineering student studying security.",
     ],
-    ["featured/", "Featured work | miel", "Explore the camera DOOM port, the Embediz team website and browser tools, with demonstrations and source material."],
+    ["featured/", "Featured work | miel", "Explore the camera DOOM port and the Embediz team website, with demonstrations and source material."],
     [
       "projects/",
       "Projects | miel",

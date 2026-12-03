@@ -33,8 +33,8 @@ describe("public portfolio catalog", () => {
   it("keeps the chosen home projects in order and the full collection linked to published cases", () => {
     for (const locale of ["ko", "en"] as const) {
       const catalog = getCatalog(locale);
-      expect(catalog.homeFeatured.map(work => work.id)).toEqual(["homecam-doom", "embediz-research-website", "rrip-reproduction"]);
-      expect(catalog.featured.length).toBeGreaterThan(catalog.homeFeatured.length);
+      expect(catalog.homeFeatured.map(work => work.id)).toEqual(["homecam-doom", "embediz-research-website"]);
+      expect(catalog.featured.map(work => work.id)).toEqual(["homecam-doom", "embediz-research-website"]);
       expect(new Set(catalog.featured.map(work => work.href)).size).toBe(catalog.featured.length);
       for (const work of catalog.homeFeatured) expect(catalog.featured).toContain(work);
       for (const work of catalog.featured) {

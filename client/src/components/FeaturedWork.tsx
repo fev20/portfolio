@@ -56,7 +56,7 @@ export function FeaturedPage({ locale }: { locale: Locale }) {
     <main className="visitor-page site-inner">
       <header className="visitor-page-intro">
         <h1>{en ? "Featured work" : "대표 작업"}</h1>
-        <p>{en ? "Device demonstrations, websites and browser experiments with their source material." : "실기기 시연, 웹사이트, 브라우저 실험의 결과와 근거를 살펴보세요."}</p>
+        <p>{en ? "Explore the camera DOOM port and the Embediz team website, with demonstrations and source material." : "홈캠 DOOM 포팅과 Embediz 연구팀 웹사이트의 결과와 근거를 살펴보세요."}</p>
       </header>
       <WorkCards works={getCatalog(locale).featured} locale={locale} listing />
     </main>
