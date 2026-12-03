@@ -451,8 +451,8 @@
     "id": "embediz-research-website",
     "number": "05",
     "category": "Interactive Web Projects",
-    "title": "Embediz 연구팀 웹사이트 기획·제작",
-    "description": "팀의 연구 기록과 시연을 외부에서 읽을 수 있도록 프로젝트별 페이지와 구성원 소개를 기획하고 GitHub Pages에 배포했습니다.",
+    "title": "Embediz 연구팀 웹사이트",
+    "description": "팀원과 프로젝트별 연구 기록, 실기기 시연을 한곳에서 볼 수 있도록 연구팀 웹사이트를 기획하고 제작했습니다.",
     "period": "2026.11",
     "status": "공개 완료",
     "tags": [
@@ -504,8 +504,8 @@
         ]
       }
     ],
-    "titleEn": "Designing the Embediz research website",
-    "descriptionEn": "Designed project pages and contributor profiles and published them on GitHub Pages so readers can follow the team’s research and demonstrations."
+    "titleEn": "Embediz research team website",
+    "descriptionEn": "I designed and built a website that brings the team’s projects, members, research notes and device demonstrations together."
   },
   {
     "id": "fault-injection",
@@ -577,6 +577,30 @@
     ],
     "titleEn": "Android hardware research at AND-LAB",
     "descriptionEn": "Researched the Android boot path and a potential PinePhone experiment setup as the hardware contributor. My participation ended on 25 November 2026."
+  },
+  {
+    "id": "homecam-doom",
+    "number": "03",
+    "category": "Embedded & Hardware Security",
+    "title": "홈캠 펌웨어 분석 및 DOOM 포팅",
+    "description": "Embediz 팀이 MIPS 홈캠의 펌웨어를 분석·수정하고, 실기기에서 실행한 DOOM을 브라우저 화면과 키보드로 조작하는 과정을 시연했습니다.",
+    "titleEn": "Home camera firmware analysis and DOOM port",
+    "descriptionEn": "The Embediz team analyzed and modified a MIPS home camera’s firmware. Its demo shows DOOM running on the camera, with the display and keyboard input in a browser.",
+    "organization": "Embediz",
+    "status": "실기기 시연 공개",
+    "tags": [
+      "MIPS",
+      "Firmware",
+      "DOOM",
+      "Embedded Linux"
+    ],
+    "links": {
+      "site": "https://fev20.github.io/Embediz/projects/doom-camera/",
+      "github": "https://github.com/fev20/WHS4_DOOM_project",
+      "report": ""
+    },
+    "files": [],
+    "role": "프로젝트 매니저 (PM)"
   },
   {
     "id": "vice-president",

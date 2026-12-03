@@ -178,17 +178,24 @@
     "links": [
       {
         "label": {
-          "ko": "연구팀 사이트",
-          "en": "Research team site"
+          "ko": "팀 웹사이트",
+          "en": "Team website"
         },
         "href": "https://fev20.github.io/Embediz/"
       },
       {
         "label": {
-          "ko": "소스 코드",
-          "en": "Source code"
+          "ko": "웹사이트 소스 코드",
+          "en": "Website source code"
         },
         "href": "https://github.com/fev20/Embediz"
+      },
+      {
+        "label": {
+          "ko": "프로젝트별 연구 기록",
+          "en": "Project research notes"
+        },
+        "href": "https://fev20.github.io/Embediz/notes/"
       }
     ],
     "period": {
@@ -198,6 +205,22 @@
     "role": {
       "ko": "웹사이트 기획·제작",
       "en": "Website planning and implementation"
+    },
+    "status": {
+      "ko": "사이트 공개",
+      "en": "Published"
+    },
+    "problem": {
+      "ko": "팀의 프로젝트, 참여한 사람, 시연 결과를 처음 방문하는 사람이 함께 찾을 수 있도록 공개 공간이 필요했습니다.",
+      "en": "First-time visitors needed one place to find the team’s projects, the people behind them and the recorded results."
+    },
+    "process": {
+      "ko": "프로젝트별 소개 페이지에 연구 기록과 시연 자료를 연결하고, 구성원과 자료실을 별도 메뉴로 나눴습니다.",
+      "en": "I organized the site around project pages, linked each project to its notes and demonstrations, and gave members and resources their own sections."
+    },
+    "result": {
+      "ko": "연구팀 사이트를 GitHub Pages에 배포했습니다. 홈에서 DOOM 실기기 시연, 연구 노트, 참여 구성원 소개로 이동할 수 있습니다.",
+      "en": "The site is published on GitHub Pages. Visitors can open the camera demonstration, read the research notes or find the people involved."
     }
   },
   {
@@ -237,6 +260,75 @@
       "ko": "개인 참여 종료",
       "en": "Participation ended"
     }
+  },
+  {
+    "id": "homecam-doom",
+    "category": "hardware",
+    "tags": [
+      "MIPS",
+      "Firmware",
+      "DOOM",
+      "Embedded Linux"
+    ],
+    "role": {
+      "ko": "프로젝트 매니저 (PM)",
+      "en": "Project manager (PM)"
+    },
+    "status": {
+      "ko": "실기기 시연 공개",
+      "en": "Device demonstration published"
+    },
+    "problem": {
+      "ko": "작은 홈캠에서 게임을 실행할 때 장치의 화면과 키보드 없이 어떻게 결과를 확인하고 입력을 전달할 수 있을까요?",
+      "en": "How can someone see and control a game running on a home camera with no screen or keyboard of its own?"
+    },
+    "process": {
+      "ko": "팀은 홈캠의 MIPS 실행 환경을 조사하고 DOOM을 기기에 맞게 포팅했습니다. 게임은 카메라에서 실행하고 화면 표시와 입력은 브라우저가 담당하도록 구성했습니다.",
+      "en": "The team studied the camera’s MIPS environment and adapted DOOM to run on the device. The camera runs the game while a browser displays the output and accepts player input."
+    },
+    "result": {
+      "ko": "공개된 실기기 시연에서 브라우저에 게임 화면이 표시되고 입력에 따라 장면이 바뀝니다. 팀은 연구 기록과 포팅 소스도 함께 공개했습니다.",
+      "en": "The device demonstration shows the game in a browser and the scene responding to input. The team also published its project notes and port source."
+    },
+    "contribution": {
+      "ko": "홈캠 DOOM 프로젝트에서 저는 프로젝트 매니저(PM)를 맡았습니다. 펌웨어 분석·수정과 DOOM 포팅, 브라우저 입출력 시연은 Embediz 연구팀이 함께 만든 결과입니다.",
+      "en": "I served as project manager for the home camera DOOM project. The Embediz team analyzed and modified the firmware, ported DOOM, and demonstrated the browser display and controls."
+    },
+    "limitation": {
+      "ko": "시연이 다루는 범위는 해당 홈캠에서의 게임 실행과 브라우저 입출력입니다. Secure Boot 연구는 이후 과제로 소개돼 있습니다.",
+      "en": "The demonstration covers the game running on this camera and exchanging display output and input with the browser. The team lists Secure Boot research as follow-up work."
+    },
+    "links": [
+      {
+        "label": {
+          "ko": "실기기 DOOM 시연",
+          "en": "Watch the device demonstration"
+        },
+        "href": "https://fev20.github.io/Embediz/projects/doom-camera/#demo"
+      },
+      {
+        "label": {
+          "ko": "팀 프로젝트 기록",
+          "en": "Team project notes"
+        },
+        "href": "https://fev20.github.io/Embediz/projects/doom-camera/"
+      },
+      {
+        "label": {
+          "ko": "팀 포팅 저장소",
+          "en": "Team port repository"
+        },
+        "href": "https://github.com/fev20/WHS4_DOOM_project"
+      },
+      {
+        "label": {
+          "ko": "팀 구성원과 담당 역할",
+          "en": "Team members and project roles"
+        },
+        "href": "https://fev20.github.io/Embediz/members/"
+      }
+    ],
+    "demoId": "embedded-doom-port"
   },
   {
     "id": "vice-president",

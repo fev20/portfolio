@@ -5,6 +5,7 @@ import { ThemeProvider } from "./contexts/ThemeContext";
 import SiteHeader from "./components/SiteHeader";
 import ErrorBoundary from "./components/ErrorBoundary";
 import Home from "./pages/Home";
+import { FeaturedPage } from "./components/FeaturedWork";
 import {
   ProjectsPage,
   ToolsPage,
@@ -110,6 +111,7 @@ function VisitorRoutes() {
             <Route path={prefix || "/"}>
               <Home locale={locale} />
             </Route>
+            <Route path={prefix + "/featured"}><FeaturedPage locale={locale} /></Route>
             <Route path={prefix + "/projects"}>
               <ProjectsPage locale={locale} />
             </Route>

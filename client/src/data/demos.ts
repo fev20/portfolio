@@ -23,6 +23,13 @@ export interface Demo {
   relatedLink?: { label: string; href: string };
 }
 
+const doomRecording = {
+  sourceType: "file",
+  src: "/videos/embedded-doom-full.webm",
+  thumbnail: "/images/demos/embedded-doom-poster.jpg",
+  duration: "0:50",
+} as const;
+
 export const demos: Demo[] = [
   {
     id: "embedded-doom-port",
@@ -34,11 +41,21 @@ export const demos: Demo[] = [
       label: "Embediz 팀 사이트",
       href: "https://fev20.github.io/Embediz/",
     },
-    mainVideo: { id: "full", title: "전체 영상", sourceType: "file" },
+    mainVideo: {
+      ...doomRecording,
+      id: "full",
+      title: "전체 영상",
+      description: "Embediz 팀이 공개한 IP 카메라 DOOM 실행 시연입니다.",
+    },
     steps: [
       { id: "hardware-disassembly", title: "하드웨어 분해", sourceType: "file" },
       { id: "doom-port", title: "둠 포팅", sourceType: "file" },
-      { id: "gameplay", title: "실행 화면", sourceType: "file" },
+      {
+        ...doomRecording,
+        id: "gameplay",
+        title: "실행 화면",
+        description: "위 전체 영상과 같은 시연 녹화본입니다.",
+      },
     ],
   },
 ];

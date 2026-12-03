@@ -3,6 +3,13 @@ export type CatalogLink = { label: string; href: string };
 export type CatalogBase = { id: string; title: string; summary: string; href: string; tags: string[] };
 export type CatalogDownload = CatalogBase & { owner: string };
 type Publication = CatalogBase & {
+  image?: string;
+  demoHref?: string;
+  problem?: string;
+  process?: string;
+  result?: string;
+  contribution?: string;
+  limitation?: string;
   category: string;
   links: CatalogLink[];
   downloads: CatalogDownload[];
@@ -25,12 +32,13 @@ export type CatalogTool = Publication & {
   limitation?: string;
   nextStep?: string;
 };
-export type FeaturedCase = CatalogTool & Required<Pick<CatalogTool, "problem" | "technology" | "process" | "result" | "limitation" | "nextStep">>;
+export type FeaturedCase = (CatalogProject | CatalogTool) & { image: string; problem: string; result: string };
 export type SearchItem = CatalogBase & { kind: "project" | "tool" | "download"; description: string };
 export function getCatalog(locale?: Locale): {
   projects: CatalogProject[];
   tools: CatalogTool[];
   featured: FeaturedCase[];
+  homeFeatured: FeaturedCase[];
   downloads: CatalogDownload[];
   search: SearchItem[];
 };

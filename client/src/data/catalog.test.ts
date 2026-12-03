@@ -30,6 +30,20 @@ describe("public portfolio catalog", () => {
     expect(() => selectPublicProjectCopy(rows)).toThrow("permissions");
   });
 
+  it("keeps the chosen home projects in order and the full collection linked to published cases", () => {
+    for (const locale of ["ko", "en"] as const) {
+      const catalog = getCatalog(locale);
+      expect(catalog.homeFeatured.map(work => work.id)).toEqual(["homecam-doom", "embediz-research-website", "rrip-reproduction"]);
+      expect(catalog.featured.length).toBeGreaterThan(catalog.homeFeatured.length);
+      expect(new Set(catalog.featured.map(work => work.href)).size).toBe(catalog.featured.length);
+      for (const work of catalog.homeFeatured) expect(catalog.featured).toContain(work);
+      for (const work of catalog.featured) {
+        expect([...catalog.projects, ...catalog.tools]).toContain(work);
+        expect(work.image).toMatch(/^\/images\/featured\/[^/]+\.webp$/);
+      }
+    }
+  });
+
   it("publishes the same bilingual text through Vite and the Node build adapter", () => {
     const nodeCopy = readPublicProjectCopy(path.resolve(process.cwd(), "client/src/data/projects.json"));
     for (const locale of ["ko", "en"] as const) {
@@ -41,7 +55,8 @@ describe("public portfolio catalog", () => {
         expect(record?.summary).toBe(nodeCopy[item.id].summary[locale]);
       }
       for (const item of catalog.featured) {
-        expect([item.problem, item.technology, item.result, item.limitation, item.nextStep].every(Boolean)).toBe(true);
+        expect([item.problem, item.process, item.result, item.image].every(Boolean)).toBe(true);
+        if (item.kind === "tool") expect([item.technology, item.limitation, item.nextStep].every(Boolean)).toBe(true);
         expect(catalog.search.find(entry => entry.id === item.id)?.description).toContain(item.result);
       }
       expect(new Set(catalog.search.map(row => row.kind + "/" + row.id)).size).toBe(catalog.search.length);

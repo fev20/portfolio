@@ -12,6 +12,7 @@ import ProtectedDownload from "@/components/ProtectedDownload";
 import RestrictedProjectFiles from "@/components/RestrictedProjectFiles";
 import { authEnabled } from "@/utils/auth";
 import ProjectMedia from "@/components/ProjectMedia";
+import ProjectCaseStudy from "@/components/ProjectCaseStudy";
 import { visitorUrl } from "@/lib/visitorLocale";
 import NotFound from "./NotFound";
 import { PageIntro, Tags } from "./PortfolioPages";
@@ -65,7 +66,7 @@ function ProjectRecord({ project }: { project: Project }) {
     );
   const facts = [
     ["소속", project.organization],
-    ["역할", project.role],
+    ["역할", project.role || (!previewMode ? published?.role : undefined)],
     ["기간", project.period],
     ["상태", project.status],
   ].filter(([, v]) => v?.trim());
@@ -91,6 +92,7 @@ function ProjectRecord({ project }: { project: Project }) {
           ))}
         </dl>
       )}
+      {!previewMode && published && !project.sections?.length && <ProjectCaseStudy project={published} locale="ko" />}
       <div className="detail-body">
         {project.description && project.description !== summary && (
           <section>

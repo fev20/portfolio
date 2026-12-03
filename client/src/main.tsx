@@ -18,7 +18,7 @@ function restoreBookmark() {
   if (/^\/project\/[a-z\d-]+\/?$/i.test(path))
     path = path.replace("/project/", "/projects/");
   if (
-    /^\/(?:en(?:\/|$)|projects?\/|tools\/|search\/?$|experience\/|demos\/|education\/|activity\/)/.test(
+    /^\/(?:en(?:\/|$)|featured\/?$|projects?\/|tools\/|search\/?$|experience\/|demos\/|education\/|activity\/)/.test(
       path
     ) &&
     !path.endsWith("/")

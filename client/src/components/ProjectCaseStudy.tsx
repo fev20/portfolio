@@ -1,0 +1,29 @@
+import type { CatalogProject } from "@/data/catalog.mjs";
+import { visitorUrl, type Locale } from "@/lib/visitorLocale";
+
+export default function ProjectCaseStudy({ project, locale }: { project: CatalogProject; locale: Locale }) {
+  const en = locale === "en";
+  if (!project.result) return null;
+  const sections = [
+    [en ? "Project goal" : "프로젝트 목표", project.problem],
+    [en ? "How it worked" : "진행 과정", project.process],
+    [en ? "Published result" : "공개 결과", project.result],
+    [en ? "Team and individual contributions" : "팀과 개인의 역할", project.contribution],
+    [en ? "Scope and follow-up" : "범위와 후속 과제", project.limitation],
+  ];
+  return (
+    <div className="detail-body">
+      {project.demoHref && (
+        <a className="visitor-button primary detail-launch" href={visitorUrl(project.demoHref)}>
+          {en ? "Watch the device demo (Korean)" : "시연 영상보기"}
+        </a>
+      )}
+      {sections.map(([heading, text]) => text && (
+        <section key={heading}>
+          <h2>{heading}</h2>
+          <p>{text}</p>
+        </section>
+      ))}
+    </div>
+  );
+}

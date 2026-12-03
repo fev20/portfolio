@@ -58,6 +58,7 @@ jobs:
           node scripts/verify-release.mjs
           python3 scripts/check-static-pages.py
           node scripts/check-pages-browser.mjs
+          node scripts/check-doom-video.mjs
           node scripts/check-portfolio-browser.mjs
           node scripts/check-tools-ux.mjs
       - name: Upload verified site

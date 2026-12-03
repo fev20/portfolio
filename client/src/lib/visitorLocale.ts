@@ -13,7 +13,7 @@ export function visitorUrl(path: string) {
   if (base === "/" || !path.startsWith("/") || path.startsWith("//"))
     return path;
   if (
-    /^\/(?:en(?:\/|$)|projects?(?:\/|$)|tools(?:\/|$)|search(?:\/|$)|demos(?:\/|$)|experience(?:\/|$)|activity(?:\/|$)|education(?:\/|$)|login(?:\/|$)|request-access(?:\/|$)|$)/.test(
+    /^\/(?:en(?:\/|$)|featured(?:\/|$)|projects?(?:\/|$)|tools(?:\/|$)|search(?:\/|$)|demos(?:\/|$)|experience(?:\/|$)|activity(?:\/|$)|education(?:\/|$)|login(?:\/|$)|request-access(?:\/|$)|$)/.test(
       path
     )
   )

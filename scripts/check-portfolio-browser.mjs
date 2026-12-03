@@ -120,7 +120,31 @@ try {
     });
     assert.notEqual(await backdrop(), lightColor);
     await page.screenshot({ path: path.join(dir, key + "-en-dark.png") });
-    await go(featured.href);
+    await go("/");
+    const selected = page.locator(".featured-works .featured-card");
+    assert.equal(await selected.count(), 3);
+    assert.match(await selected.nth(0).getAttribute("href"), /\/projects\/homecam-doom\/$/);
+    assert.match(await selected.nth(1).getAttribute("href"), /\/projects\/embediz-research-website\/$/);
+    await page.getByRole("link", { name: "대표작업 전체 보기", exact: true }).focus();
+    await page.keyboard.press("Enter");
+    await page.waitForURL(origin + "/featured/");
+    await page.getByRole("heading", { level: 1, name: "대표 작업" }).waitFor();
+    const collection = page.locator("main .featured-card");
+    assert.equal(await collection.count(), getCatalog("ko").featured.length);
+    if (key === "desktop") {
+      for (const card of await collection.all()) {
+        await card.locator("img").evaluate(img => img.decode());
+        const href = await card.getAttribute("href");
+        assert.equal((await page.request.get(origin + href)).status(), 200);
+      }
+    }
+    await checkWidth();
+    await page.locator('.site-bar a[hreflang="en"]').click();
+    await page.waitForURL(origin + "/en/featured/");
+    await page.getByRole("link", { name: featured.title, exact: true }).click();
+    await page.waitForURL(origin + featured.href);
+    await page.getByRole("link", { name: "Watch the device demonstration" }).waitFor();
+    assert.equal(await page.getByRole("link", { name: "Watch the device demo (Korean)", exact: true }).getAttribute("href"), "/demos/embedded-doom-port/");
     assert.equal(
       await page.locator("link[rel=canonical]").getAttribute("href"),
       "https://miel02.site" + featured.href

@@ -22,7 +22,9 @@ export default function DemoInlineVideo({
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const source = clip ? resolveDemoSource(clip.sourceType, clip.src) : null;
   const playing = active && source !== null;
-  const fileSrc = playing && source?.type === "file" ? source.src : null;
+  const fileSrc = playing && source?.type === "file"
+    ? (source.src.startsWith("/") ? projectAssetUrl(source.src) : source.src)
+    : null;
   const poster = projectAssetUrl(clip?.thumbnail) || projectAssetUrl(thumbnail);
 
   const attachVideo = useCallback(
@@ -37,6 +39,12 @@ export default function DemoInlineVideo({
       if (video && fileSrc && !video.hasAttribute("src")) {
         video.src = fileSrc;
       }
+      // The video mounts only after the visitor selects this clip.
+      if (video && fileSrc) {
+        void video.play().catch(() => {
+          // Native controls remain available if device playback policy intervenes.
+        });
+      }
     },
     [fileSrc]
   );
@@ -49,10 +57,10 @@ export default function DemoInlineVideo({
             <video
               key={source.src}
               ref={attachVideo}
-              src={source.src}
+              src={fileSrc || undefined}
               aria-label={clip?.title}
               controls
-              autoPlay
+              poster={poster || undefined}
               playsInline
               preload="metadata"
               className="block h-auto max-h-[70dvh] w-full object-contain"
@@ -102,7 +110,7 @@ export default function DemoInlineVideo({
           <button
             type="button"
             className="btn-outline min-h-11 bg-card"
-            aria-label={`${clip?.title} ${playing ? "재생 종료" : "영상 재생"}`}
+            aria-label={`${clip?.title} ${playing ? "재생 종료" : "시연 영상보기"}`}
             onClick={playing ? onStop : onPlay}
           >
             {playing ? (
@@ -113,7 +121,7 @@ export default function DemoInlineVideo({
             ) : (
               <>
                 <Play size={16} fill="currentColor" aria-hidden="true" />
-                영상 재생
+                시연 영상보기
               </>
             )}
           </button>

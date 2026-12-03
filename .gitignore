@@ -175,7 +175,12 @@ client/public/__manus__/version.json
 !/client/public/fonts/concert-one/OFL.txt
 !/client/public/fonts/miel-jelly/LICENSE.txt
 !/client/public/fonts/miel-jelly/MielJelly-Regular.woff2
+!/client/public/videos/
+!/client/public/videos/embedded-doom-full.webm
+!/client/public/images/demos/embedded-doom-poster.jpg
 !/client/public/images/demos/doom-port.png
+!/client/public/images/featured/embediz-research-website.webp
+!/client/public/images/featured/homecam-doom.webp
 !/client/public/images/featured/riscv-lab.webp
 !/client/public/images/featured/rrip-reproduction.webp
 !/client/public/images/featured/source-code-atlas.webp

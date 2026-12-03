@@ -51,13 +51,16 @@ describe("Demo detail playback", () => {
       mainVideo,
       steps: [
         { id: "pending", title: "첫 단계", sourceType: "file" },
+        { id: "invalid", title: "잘못된 경로", sourceType: "file", src: "//unapproved.test/video.webm" },
         { ...youtubeClip, title: "둘째 단계" },
       ],
     });
 
-    expect(html).toContain("전체 재생 검증 영상 재생");
-    expect(html).toContain("둘째 단계 영상 재생");
-    expect(html).not.toContain("첫 단계 영상 재생");
+    expect(html).toContain('aria-label="전체 재생 검증 시연 영상보기"');
+    expect(html).toContain('aria-label="둘째 단계 시연 영상보기"');
+    expect(html).not.toContain('aria-label="첫 단계 시연 영상보기"');
+    expect(html).not.toContain('aria-label="잘못된 경로 시연 영상보기"');
+    expect(html).not.toContain("unapproved.test");
     expect(html).toContain("영상 준비 중");
     expect(html.indexOf("첫 단계")).toBeLessThan(html.indexOf("둘째 단계"));
     expect(html).not.toMatch(/<video|<iframe|test-only\.mp4|youtu\.be/);

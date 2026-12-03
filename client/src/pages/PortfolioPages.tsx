@@ -26,6 +26,7 @@ import {
 } from "@/lib/visitorLocale";
 import { projectAssetUrl } from "@/lib/projectMedia";
 import NotFound from "./NotFound";
+import ProjectCaseStudy from "@/components/ProjectCaseStudy";
 
 type Entry = {
   id: string;
@@ -455,19 +456,18 @@ export function ToolDetailPage({ id, locale = currentLocale() }: DetailProps) {
     en = locale === "en",
     catalog = getCatalog(locale);
   const tool = catalog.tools.find(t => t.id === (id ?? params.id));
-  const work = catalog.featured.find(t => t.id === tool?.id);
   if (!tool) return <NotFound />;
   const sections = [
-    [en ? "The problem" : "문제와 목표", work?.problem],
+    [en ? "The problem" : "문제와 목표", tool.problem],
     [en ? "My role" : "역할", tool.role],
-    [en ? "Technology choices" : "기술과 선택 이유", work?.technology],
-    [en ? "Implementation & decisions" : "구현 과정과 선택", work?.process],
-    [en ? "Result" : "결과", work?.result],
+    [en ? "Technology choices" : "기술과 선택 이유", tool.technology],
+    [en ? "Implementation & decisions" : "구현 과정과 선택", tool.process],
+    [en ? "Result" : "결과", tool.result],
     [en ? "Evidence" : "검증 근거", tool.evidence],
     [en ? "My contribution" : "내가 한 일", tool.contribution],
     [en ? "AI collaboration" : "AI 협업", tool.aiUse],
-    [en ? "Limitations" : "한계", work?.limitation],
-    [en ? "Next steps" : "남은 과제", work?.nextStep],
+    [en ? "Limitations" : "한계", tool.limitation],
+    [en ? "Next steps" : "남은 과제", tool.nextStep],
   ];
   return (
     <main className="site-inner visitor-page visitor-detail">
@@ -538,6 +538,7 @@ export function EnglishProjectPage({ id, locale = "en" }: DetailProps) {
             </div>
           ))}
       </dl>
+      <ProjectCaseStudy project={project} locale={locale} />
       <Sources links={project.links} locale={locale} />
       {project.downloads.length > 0 && (
         <section className="visitor-sources">

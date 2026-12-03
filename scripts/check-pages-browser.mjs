@@ -53,7 +53,8 @@ try {
   assert.equal(await page.locator('input[type="password"]').count(), 0);
   for (const route of ["ai-demo", "source-code-atlas", "riscv-lab", "rrip-reproduction", "deadline-calendar", "moa-demo"]) {
     assert((await page.goto(origin + "/" + route + "/", {waitUntil:"load"})).ok());
-    assert(await page.locator("h1").count() > 0);
+    // Some standalone tools render the heading after their initial data request completes.
+    await page.locator("h1").first().waitFor({ state: "visible", timeout: 30000 });
     if (route === "ai-demo") await checkAiDemo(page);
     if (route === "deadline-calendar") {
       await page.locator("#theme").click();

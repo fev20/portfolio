@@ -131,7 +131,9 @@ const toolRecords = [
   },
 ];
 
-const featuredIds = ["rrip-reproduction", "source-code-atlas", "riscv-lab"];
+// Only completed public cases with evidence and a reviewed thumbnail enter either collection.
+const featuredIds = ["homecam-doom", "embediz-research-website", "source-code-atlas", "riscv-lab", "rrip-reproduction"];
+const homeFeaturedIds = ["homecam-doom", "embediz-research-website", "rrip-reproduction"];
 const caseFields = ["role", "period", "status", "evidence", "problem", "technology", "process", "result", "limitation", "nextStep", "contribution", "aiUse"];
 
 export function getCatalog(locale = "ko") {
@@ -150,18 +152,30 @@ export function getCatalog(locale = "ko") {
       links: (record.links ?? []).map(link => ({ label: link.label[locale], href: link.href })),
       downloads: downloads.filter(download => download.owner === record.id),
     };
+    if (record.demoId) item.demoHref = "/demos/" + encodeURIComponent(record.demoId) + "/";
+    if (featuredIds.includes(record.id)) item.image = "/images/featured/" + record.id + ".webp";
     for (const field of caseFields) if (record[field]) item[field] = record[field][locale];
     if (kind === "tool") item.actionHref = "/" + record.id + "/" + (locale === "en" ? "?lang=en" : "");
     return item;
   }
   const projects = projectRecords.map(record => localize({ ...record, ...publicProjectCopy[record.id] }, "project"));
   const tools = toolRecords.map(record => localize(record, "tool"));
-  const featured = featuredIds.map(id => tools.find(tool => tool.id === id));
+  const entries = new Map([...projects, ...tools].map(record => [record.id, record]));
+  const featured = featuredIds.map(id => {
+    const entry = entries.get(id);
+    if (!entry?.image || !entry.result) throw new Error("Featured work requires a published result and thumbnail: " + id);
+    return entry;
+  });
+  const homeFeatured = homeFeaturedIds.map(id => {
+    const entry = featured.find(work => work.id === id);
+    if (!entry) throw new Error("Home selection is outside the featured collection: " + id);
+    return entry;
+  });
   const search = [
     ...projects, ...tools, ...downloads.map(download => ({ ...download, kind: "download" })),
   ].map(item => ({
     id: item.id, kind: item.kind, title: item.title, summary: item.summary, href: item.href, tags: item.tags,
     description: [item.category, ...caseFields.map(field => item[field])].filter(Boolean).join(" "),
   }));
-  return { projects, tools, featured, downloads, search };
+  return { projects, tools, featured, homeFeatured, downloads, search };
 }
