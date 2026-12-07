@@ -26,8 +26,8 @@ export default function VisitorHero({ locale }: { locale: Locale }) {
           </h1>
           <p>
             {en
-              ? "I study hardware and web security. I build tools that let me follow an instruction, trace a function call or compare a paper’s results."
-              : "하드웨어와 웹 보안을 공부합니다. 명령어의 실행을 따라가고, 함수의 연결을 찾고, 논문의 결과를 직접 검증하는 도구를 만듭니다."}
+              ? "I study hardware security and embedded systems while developing a variety of software. I enjoy exploring how technologies are built and how they work, analyzing hardware and software structures, and learning through hands-on experiments and implementation."
+              : "하드웨어 보안과 임베디드 시스템을 공부하며, 다양한 소프트웨어를 개발하고 있습니다. 기술이 어떻게 만들어지고 동작하는지에 관심을 가지고, 하드웨어와 소프트웨어의 구조를 분석하며 직접 실험하고 구현하는 과정을 즐깁니다."}
           </p>
           <div className="hero-actions">
             <a
