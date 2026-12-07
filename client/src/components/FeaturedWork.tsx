@@ -2,7 +2,11 @@ import { ArrowRight } from "lucide-react";
 import { getCatalog, type FeaturedCase } from "@/data/catalog.mjs";
 import { localPage, visitorUrl, type Locale } from "@/lib/visitorLocale";
 
-function WorkCards({ works, locale, listing = false }: {
+function WorkCards({
+  works,
+  locale,
+  listing = false,
+}: {
   works: FeaturedCase[];
   locale: Locale;
   listing?: boolean;
@@ -11,24 +15,53 @@ function WorkCards({ works, locale, listing = false }: {
   return (
     <div className="featured-grid">
       {works.map(work => (
-        <a
+        <article
           key={work.id}
-          href={visitorUrl(work.href)}
           className="featured-card"
           aria-labelledby={`featured-title-${work.id}`}
         >
           <div className={`featured-image preview-${work.id}`}>
-            <img src={visitorUrl(work.image)} alt="" decoding="async" loading="lazy" />
+            <img
+              src={visitorUrl(work.image)}
+              alt=""
+              decoding="async"
+              loading="lazy"
+            />
           </div>
           <div className="featured-text">
-            <Heading id={`featured-title-${work.id}`}>{work.title}</Heading>
+            <Heading id={`featured-title-${work.id}`}>
+              <a href={visitorUrl(work.href)}>{work.title}</a>
+            </Heading>
+            {work.id === "sekurity-wiki" && (
+              <small>Web Platform · AI-Assisted Development</small>
+            )}
             <p>{work.summary}</p>
-            <span className="visitor-text-link">
-              {locale === "en" ? "Read case study" : "작업 살펴보기"}
-              <ArrowRight size={15} aria-hidden="true" />
-            </span>
+            <ul className="visitor-tags featured-tags">
+              {work.tags.map(tag => (
+                <li key={tag}>{tag}</li>
+              ))}
+            </ul>
+            <div className="featured-actions">
+              <a href={visitorUrl(work.href)} className="visitor-text-link">
+                {locale === "en" ? "Read case study" : "프로젝트 자세히 보기"}
+                <ArrowRight size={15} aria-hidden="true" />
+              </a>
+              {work.id === "sekurity-wiki" && (
+                <a
+                  className="visitor-text-link"
+                  href="https://wiki.5ation.store"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {locale === "en"
+                    ? "Visit live service"
+                    : "실제 서비스 방문하기"}{" "}
+                  ↗
+                </a>
+              )}
+            </div>
           </div>
-        </a>
+        </article>
       ))}
     </div>
   );
@@ -37,7 +70,10 @@ function WorkCards({ works, locale, listing = false }: {
 export default function FeaturedWork({ locale }: { locale: Locale }) {
   const en = locale === "en";
   return (
-    <section className="featured-works site-inner" aria-labelledby="featured-heading">
+    <section
+      className="featured-works site-inner"
+      aria-labelledby="featured-heading"
+    >
       <div className="section-head">
         <h2 id="featured-heading">{en ? "Featured work" : "대표 작업"}</h2>
         <a className="visitor-text-link" href={localPage(locale, "/featured/")}>
@@ -56,7 +92,7 @@ export function FeaturedPage({ locale }: { locale: Locale }) {
     <main className="visitor-page site-inner">
       <header className="visitor-page-intro">
         <h1>{en ? "Featured work" : "대표 작업"}</h1>
-        <p>{en ? "Explore the camera DOOM port and the Embediz team website, with demonstrations and source material." : "홈캠 DOOM 포팅과 Embediz 연구팀 웹사이트의 결과와 근거를 살펴보세요."}</p>
+        <p>{en ? "Explore the camera DOOM port the Embediz team website and seKUrity Wiki, with demonstrations and source material." : "홈캠 DOOM 포팅, Embediz 연구팀 웹사이트와 seKUrity Wiki의 결과와 근거를 살펴보세요."}</p>
       </header>
       <WorkCards works={getCatalog(locale).featured} locale={locale} listing />
     </main>

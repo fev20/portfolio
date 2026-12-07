@@ -1,8 +1,10 @@
+import SekurityCaseStudy from "./SekurityCaseStudy";
 import type { CatalogProject } from "@/data/catalog.mjs";
 import { visitorUrl, type Locale } from "@/lib/visitorLocale";
 
 export default function ProjectCaseStudy({ project, locale }: { project: CatalogProject; locale: Locale }) {
   const en = locale === "en";
+  if (project.id === "sekurity-wiki") return <SekurityCaseStudy locale={locale} />;
   if (!project.result) return null;
   const sections = [
     [en ? "Project goal" : "프로젝트 목표", project.problem],

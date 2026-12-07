@@ -264,7 +264,7 @@ body:has(.site-bar) {
   gap: clamp(0.85rem, 1.7vw, 1.45rem);
 }
 .featured-grid {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 .visitor-project-grid {
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -302,6 +302,42 @@ body:has(.site-bar) {
 .preview-homecam-doom {
   background: #cbc4ae;
 }
+.preview-sekurity-wiki { background: #d9e3d6; }
+.featured-grid { gap: clamp(1.25rem, 2.5vw, 2rem); grid-auto-rows: 1fr; }
+.featured-text { text-align: left; }
+.featured-text h2, .featured-text h3 { min-height: 2.8em; }
+.featured-text > small { font-size: .72rem; color: var(--v-muted); min-height: 2.5em; }
+.featured-text > p { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; min-height: 5.16em; }
+.featured-tags { margin-bottom: 1rem; }
+.featured-actions { margin-top: auto; display: flex; flex-direction: column; gap: .6rem; }
+.featured-actions .visitor-text-link { min-height: 44px; margin-top: 0; }
+.seku-case { text-align: left; }
+.seku-case section { scroll-margin-top: 100px; }
+.seku-case h3 { font-size: 1.12rem; margin: 1.3rem 0 .6rem; font-weight: 700; }
+.seku-case ul, .seku-case ol:not(.seku-timeline) { padding-left: 1.4rem; line-height: 1.9; }
+.seku-case ul { list-style: disc; }
+.seku-case ol:not(.seku-timeline) { list-style: decimal; }
+.seku-note, .seku-case blockquote { padding: 1.3rem; border-left: 3px solid var(--v-accent); background: var(--v-card); line-height: 1.8; }
+.seku-toc { display: flex; flex-wrap: wrap; gap: .5rem 1.3rem; padding-block: 1rem; border-block: 1px solid var(--v-line); }
+.seku-toc a { min-height: 44px; display: inline-flex; align-items: center; text-decoration: underline; text-underline-offset: 4px; }
+.seku-timeline { list-style: none; padding: 0; }
+.seku-timeline li { display: grid; grid-template-columns: 2.8rem 1fr; gap: 1rem; padding-bottom: 1.6rem; }
+.seku-timeline h3 { margin-top: 0; }
+.seku-step { color: var(--v-accent); border-top: 2px solid var(--v-line); padding-top: .4rem; font-weight: 700; }
+.seku-architecture { border: 1px solid var(--v-line); border-radius: 1rem; padding: clamp(1rem, 3vw, 2rem); margin-block: 1.5rem; }
+.seku-node { padding: 1rem; background: var(--v-card); border: 1px solid var(--v-line); border-radius: .6rem; text-align: center; overflow-wrap: anywhere; }
+.seku-node small { display: block; margin-top: .5rem; color: var(--v-muted); }
+.seku-arrow { text-align: center; padding: .65rem; color: var(--v-accent); }
+.seku-branches { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1rem; }
+.seku-flow { padding: 1rem; border-left: 2px solid var(--v-accent); margin-block: 1rem; }
+.seku-architecture figcaption { font-size: .85rem; line-height: 1.7; color: var(--v-muted); margin-top: 1rem; }
+.seku-problems { display: grid; gap: 1.5rem; }
+.seku-problems article { border: 1px solid var(--v-line); border-radius: .8rem; padding: 1.4rem; }
+.seku-problems h3 { margin-top: 0; }
+.seku-problems dl div { margin-top: 1rem; }
+.seku-problems dt { font-weight: 700; font-size: .85rem; color: var(--v-accent); }
+.seku-problems dd { margin: .4rem 0 0; line-height: 1.8; color: var(--v-muted); }
+@media(max-width: 600px) { .seku-branches { grid-template-columns: 1fr; } }
 .preview-embediz-research-website {
   background: #cbd7cb;
 }

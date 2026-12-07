@@ -122,9 +122,9 @@ try {
     await page.screenshot({ path: path.join(dir, key + "-en-dark.png") });
     await go("/");
     const selected = page.locator(".featured-works .featured-card");
-    assert.equal(await selected.count(), 2);
-    assert.match(await selected.nth(0).getAttribute("href"), /\/projects\/homecam-doom\/$/);
-    assert.match(await selected.nth(1).getAttribute("href"), /\/projects\/embediz-research-website\/$/);
+    assert.equal(await selected.count(), 3);
+    assert.match(await selected.nth(0).locator("h3 a").getAttribute("href"), /\/projects\/homecam-doom\/$/);
+    assert.match(await selected.nth(1).locator("h3 a").getAttribute("href"), /\/projects\/embediz-research-website\/$/);
     await page.getByRole("link", { name: "대표작업 전체 보기", exact: true }).focus();
     await page.keyboard.press("Enter");
     await page.waitForURL(origin + "/featured/");
@@ -134,7 +134,7 @@ try {
     if (key === "desktop") {
       for (const card of await collection.all()) {
         await card.locator("img").evaluate(img => img.decode());
-        const href = await card.getAttribute("href");
+        const href = await card.locator("h2 a").getAttribute("href");
         assert.equal((await page.request.get(origin + href)).status(), 200);
       }
     }

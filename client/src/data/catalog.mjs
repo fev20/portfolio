@@ -132,7 +132,7 @@ const toolRecords = [
 ];
 
 // Only completed public cases with evidence and a reviewed thumbnail enter either collection.
-const featuredIds = ["homecam-doom", "embediz-research-website"];
+const featuredIds = ["homecam-doom", "embediz-research-website", "sekurity-wiki"];
 const homeFeaturedIds = featuredIds;
 // Keep existing case thumbnails independent of the featured selection.
 const thumbnailIds = [...featuredIds, "source-code-atlas", "riscv-lab", "rrip-reproduction"];
@@ -155,7 +155,7 @@ export function getCatalog(locale = "ko") {
       downloads: downloads.filter(download => download.owner === record.id),
     };
     if (record.demoId) item.demoHref = "/demos/" + encodeURIComponent(record.demoId) + "/";
-    if (thumbnailIds.includes(record.id)) item.image = "/images/featured/" + record.id + ".webp";
+    if (thumbnailIds.includes(record.id)) item.image = "/images/featured/" + record.id + (record.id === "sekurity-wiki" ? ".svg" : ".webp");
     for (const field of caseFields) if (record[field]) item[field] = record[field][locale];
     if (kind === "tool") item.actionHref = "/" + record.id + "/" + (locale === "en" ? "?lang=en" : "");
     return item;
