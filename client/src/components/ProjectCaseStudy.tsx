@@ -9,7 +9,7 @@ export default function ProjectCaseStudy({ project, locale }: { project: Catalog
   }
   if (project.topics?.length) {
     return (
-      <div className="detail-body">
+      <div className="detail-body research-topics">
         {project.topics.map(topic => (
           <section key={topic.title}>
             <h2 className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">

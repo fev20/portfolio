@@ -601,6 +601,22 @@ body:has(.site-bar) {
 .visitor-detail .visitor-page-intro {
   margin-bottom: 1.2rem;
 }
+.visitor-detail:has(.research-topics) .visitor-page-intro {
+  max-width: 100%;
+}
+.visitor-detail:has(.research-topics) .visitor-page-intro h1 {
+  font-size: clamp(1.9rem, 5vw, 3.25rem);
+  line-height: 1.24;
+  word-break: keep-all;
+  text-wrap: balance;
+}
+.visitor-detail:has(.research-topics) .visitor-page-intro h1:lang(en) {
+  font-size: clamp(1.8rem, 4vw, 2.5rem);
+}
+.visitor-detail:has(.research-topics) p {
+  word-break: keep-all;
+  text-wrap: pretty;
+}
 .visitor-back {
   margin-bottom: 1.3rem;
   color: var(--v-muted);
