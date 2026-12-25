@@ -12,10 +12,11 @@ function hasPublicFile(entries, href) {
 }
 
 export function selectPublicProjectCopy(rows) {
-  const approved = new Set(publicationList.map(record => record.id));
+  const approved = new Map(publicationList.map(record => [record.id, record]));
   const copy = Object.create(null);
   for (const row of rows) {
-    if (!approved.has(row.id)) continue;
+    const record = approved.get(row.id);
+    if (!record) continue;
     if (copy[row.id]) throw new Error("Duplicate published project ID: " + row.id);
     for (const key of ["title", "description", "titleEn", "descriptionEn"]) {
       if (typeof row[key] !== "string" || !row[key].trim()) {
@@ -26,11 +27,15 @@ export function selectPublicProjectCopy(rows) {
       title: { ko: row.title, en: row.titleEn },
       summary: { ko: row.description, en: row.descriptionEn },
     };
+    const site = row.links?.site;
+    if (record.category === "web" && typeof site === "string" && site.startsWith("https://")) {
+      copy[row.id].siteHref = site;
+    }
     for (const entry of downloads.filter(item => item.owner === row.id)) {
       if (!hasPublicFile(row.files ?? [], entry.href)) throw new Error("Download publication no longer agrees with the project file permissions");
     }
   }
-  for (const id of approved) if (!copy[id]) throw new Error("Missing published project " + id);
+  for (const id of approved.keys()) if (!copy[id]) throw new Error("Missing published project " + id);
   for (const entry of downloads) {
     if (!releasedAssets.includes(entry.href.slice(1))) throw new Error("Download is outside the public asset manifest");
   }

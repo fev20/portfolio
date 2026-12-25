@@ -4,6 +4,7 @@ export type CatalogBase = { id: string; title: string; summary: string; href: st
 export type CatalogDownload = CatalogBase & { owner: string };
 type Publication = CatalogBase & {
   image?: string;
+  siteHref?: string;
   demoHref?: string;
   problem?: string;
   process?: string;

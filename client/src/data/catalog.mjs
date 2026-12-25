@@ -154,6 +154,7 @@ export function getCatalog(locale = "ko") {
       links: (record.links ?? []).map(link => ({ label: link.label[locale], href: link.href })),
       downloads: downloads.filter(download => download.owner === record.id),
     };
+    if (record.siteHref) item.siteHref = record.siteHref;
     if (record.demoId) item.demoHref = "/demos/" + encodeURIComponent(record.demoId) + "/";
     if (thumbnailIds.includes(record.id)) item.image = "/images/featured/" + record.id + (record.id === "sekurity-wiki" ? ".svg" : ".webp");
     for (const field of caseFields) if (record[field]) item[field] = record[field][locale];

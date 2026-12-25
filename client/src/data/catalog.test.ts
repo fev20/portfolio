@@ -44,6 +44,17 @@ describe("public portfolio catalog", () => {
     }
   });
 
+  it("links both featured websites and keeps the device case study separate", () => {
+    for (const locale of ["ko", "en"] as const) {
+      const catalog = getCatalog(locale);
+      for (const works of [catalog.homeFeatured, catalog.featured]) {
+        expect(works.find(work => work.id === "embediz-research-website")?.siteHref).toBe("https://fev20.github.io/Embediz/");
+        expect(works.find(work => work.id === "sekurity-wiki")?.siteHref).toBe("https://wiki.5ation.store");
+        expect(works.find(work => work.id === "homecam-doom")?.siteHref).toBeUndefined();
+      }
+    }
+  });
+
   it("publishes the same bilingual text through Vite and the Node build adapter", () => {
     const nodeCopy = readPublicProjectCopy(path.resolve(process.cwd(), "client/src/data/projects.json"));
     for (const locale of ["ko", "en"] as const) {

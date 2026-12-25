@@ -46,10 +46,10 @@ function WorkCards({
                 {locale === "en" ? "Read case study" : "프로젝트 자세히 보기"}
                 <ArrowRight size={15} aria-hidden="true" />
               </a>
-              {work.id === "sekurity-wiki" && (
+              {work.siteHref && (
                 <a
                   className="visitor-text-link"
-                  href="https://wiki.5ation.store"
+                  href={work.siteHref}
                   target="_blank"
                   rel="noopener noreferrer"
                 >
