@@ -199,8 +199,8 @@
       },
       {
         "label": {
-          "ko": "Embediz 2차 연구 주제와 일정",
-          "en": "Embediz II research topics and dates"
+          "ko": "연구팀의 홈캠 보안 연구 페이지",
+          "en": "Home camera security on the team website"
         },
         "href": "https://fev20.github.io/Embediz/projects/secure-boot/"
       }

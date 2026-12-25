@@ -162,6 +162,28 @@ try {
     await page.waitForURL(origin + featured.href.slice(3));
     await page.goBack();
     await page.waitForURL(origin + featured.href);
+    for (const locale of ["ko", "en"]) {
+      const catalog = getCatalog(locale);
+      const website = catalog.featured.find(item => item.id === "embediz-research-website");
+      const study = catalog.projects.find(item => item.id === "embediz2");
+      const prefix = locale === "en" ? "/en" : "";
+      for (const path of ["/", "/featured/"]) {
+        await go(prefix + path);
+        const actions = page.locator('[aria-labelledby="featured-title-embediz-research-website"] .featured-actions a');
+        assert.deepEqual(await actions.evaluateAll(links => links.map(a => a.getAttribute("href"))), [website.href, website.siteHref]);
+        await actions.first().click();
+        await page.waitForURL(origin + website.href);
+        const panel = page.locator("main #embediz2");
+        await panel.waitFor();
+        assert.equal(await panel.locator("dt").count(), study.topics.length);
+        for (const topic of study.topics) {
+          const row = panel.locator("dl > div").filter({ hasText: topic.title });
+          assert.equal(await row.locator(".research-period").innerText(), topic.period);
+          assert.equal(await row.locator(".research-summary").textContent(), topic.summary);
+        }
+        await checkWidth();
+      }
+    }
     await go("/en/search/?q=RISC");
     const input = page.locator("main input").first();
     await input.fill("  RiSc   ");

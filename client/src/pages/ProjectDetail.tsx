@@ -12,7 +12,7 @@ import ProtectedDownload from "@/components/ProtectedDownload";
 import RestrictedProjectFiles from "@/components/RestrictedProjectFiles";
 import { authEnabled } from "@/utils/auth";
 import ProjectMedia from "@/components/ProjectMedia";
-import ProjectCaseStudy from "@/components/ProjectCaseStudy";
+import ProjectCaseStudy, { RelatedResearch } from "@/components/ProjectCaseStudy";
 import { visitorUrl } from "@/lib/visitorLocale";
 import NotFound from "./NotFound";
 import { PageIntro, Tags } from "./PortfolioPages";
@@ -34,9 +34,8 @@ export default function ProjectDetail({
 
 function ProjectRecord({ project }: { project: Project }) {
   const [folders, setFolders] = useState<ProjectFolder[]>([]);
-  const published = getCatalog("ko").projects.find(
-    record => record.id === project.id
-  );
+  const { projects } = getCatalog("ko");
+  const published = projects.find(record => record.id === project.id);
   const previewMode = import.meta.env.BASE_URL !== "/";
   const summary = previewMode
     ? project.description
@@ -92,6 +91,7 @@ function ProjectRecord({ project }: { project: Project }) {
           ))}
         </dl>
       )}
+      <RelatedResearch projectId={project.id} projects={projects} locale="ko" />
       {!previewMode && published && !project.sections?.length && <ProjectCaseStudy project={published} locale="ko" />}
       <div className="detail-body">
         {project.description && project.description !== summary && (

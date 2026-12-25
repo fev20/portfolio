@@ -2,6 +2,38 @@ import SekurityCaseStudy from "./SekurityCaseStudy";
 import type { CatalogProject } from "@/data/catalog.mjs";
 import { visitorUrl, type Locale } from "@/lib/visitorLocale";
 
+export function RelatedResearch({
+  projectId,
+  projects,
+  locale,
+}: {
+  projectId: string;
+  projects: CatalogProject[];
+  locale: Locale;
+}) {
+  if (projectId !== "embediz-research-website") return null;
+  const study = projects.find(p => p.id === "embediz2");
+  if (!study?.topics?.length) return null;
+  const en = locale === "en";
+  return (
+    <section className="research-topics related-research" id={study.id} aria-labelledby="research-heading">
+      <h2 id="research-heading">
+        {en ? "Embediz II research topics and dates" : "2차 연구 주제와 일정"}
+      </h2>
+      <p>{study.summary}</p>
+      <dl>
+        {study.topics.map(topic => (
+          <div key={topic.title}>
+            <dt>{topic.title}</dt>
+            <dd className="research-period">{topic.period}</dd>
+            <dd className="research-summary">{topic.summary}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+  );
+}
+
 export default function ProjectCaseStudy({ project, locale }: { project: CatalogProject; locale: Locale }) {
   const en = locale === "en";
   if (project.id === "sekurity-wiki") {
