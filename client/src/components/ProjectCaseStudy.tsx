@@ -7,6 +7,21 @@ export default function ProjectCaseStudy({ project, locale }: { project: Catalog
   if (project.id === "sekurity-wiki") {
     return <SekurityCaseStudy locale={locale} siteHref={project.siteHref} />;
   }
+  if (project.topics?.length) {
+    return (
+      <div className="detail-body">
+        {project.topics.map(topic => (
+          <section key={topic.title}>
+            <h2 className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+              {topic.title}
+              <span className="text-sm font-medium">{topic.period}</span>
+            </h2>
+            <p>{topic.summary}</p>
+          </section>
+        ))}
+      </div>
+    );
+  }
   if (!project.result) return null;
   const sections = [
     [en ? "Project goal" : "프로젝트 목표", project.problem],

@@ -55,6 +55,22 @@ describe("public portfolio catalog", () => {
     }
   });
 
+  it("keeps the two Embediz II topics and their separate schedules searchable", () => {
+    for (const locale of ["ko", "en"] as const) {
+      const catalog = getCatalog(locale);
+      const study = catalog.projects.find(item => item.id === "embediz2")!;
+      const [firmware, hardware] = study.topics!;
+      expect(firmware.period).toBe(locale === "ko" ? "2027년 1월 1일~31일" : "January 1–31, 2027");
+      expect(hardware.period).toBe(locale === "ko" ? "일정 미정" : "Dates to be announced");
+      expect(study.result).toBeUndefined();
+      const record = catalog.search.find(item => item.id === study.id)!;
+      for (const topic of [firmware, hardware]) {
+        expect(record.description).toContain(topic.summary);
+        expect(record.description).toContain(topic.period);
+      }
+    }
+  });
+
   it("publishes the same bilingual text through Vite and the Node build adapter", () => {
     const nodeCopy = readPublicProjectCopy(path.resolve(process.cwd(), "client/src/data/projects.json"));
     for (const locale of ["ko", "en"] as const) {

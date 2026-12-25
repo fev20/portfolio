@@ -59,6 +59,15 @@ function WorkCards({
                   ↗
                 </a>
               )}
+              {work.id === "embediz-research-website" && (
+                <a
+                  className="visitor-text-link"
+                  href={localPage(locale, "/projects/embediz2/")}
+                >
+                  {locale === "en" ? "Embediz II topics and dates" : "2차 연구 주제와 일정"}
+                  <ArrowRight size={15} aria-hidden="true" />
+                </a>
+              )}
             </div>
           </div>
         </article>

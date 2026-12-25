@@ -11,6 +11,7 @@ type Publication = CatalogBase & {
   result?: string;
   contribution?: string;
   limitation?: string;
+  topics?: { title: string; period: string; summary: string }[];
   category: string;
   links: CatalogLink[];
   downloads: CatalogDownload[];

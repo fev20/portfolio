@@ -154,6 +154,11 @@ export function getCatalog(locale = "ko") {
       links: (record.links ?? []).map(link => ({ label: link.label[locale], href: link.href })),
       downloads: downloads.filter(download => download.owner === record.id),
     };
+    if (record.topics) {
+      item.topics = record.topics.map(topic => ({
+        title: topic.title[locale], period: topic.period[locale], summary: topic.summary[locale],
+      }));
+    }
     if (record.siteHref) item.siteHref = record.siteHref;
     if (record.demoId) item.demoHref = "/demos/" + encodeURIComponent(record.demoId) + "/";
     if (thumbnailIds.includes(record.id)) item.image = "/images/featured/" + record.id + (record.id === "sekurity-wiki" ? ".svg" : ".webp");
@@ -178,7 +183,10 @@ export function getCatalog(locale = "ko") {
     ...projects, ...tools, ...downloads.map(download => ({ ...download, kind: "download" })),
   ].map(item => ({
     id: item.id, kind: item.kind, title: item.title, summary: item.summary, href: item.href, tags: item.tags,
-    description: [item.category, ...caseFields.map(field => item[field])].filter(Boolean).join(" "),
+    description: [
+      item.category, ...caseFields.map(field => item[field]),
+      ...(item.topics ?? []).flatMap(topic => [topic.title, topic.period, topic.summary]),
+    ].filter(Boolean).join(" "),
   }));
   return { projects, tools, featured, homeFeatured, downloads, search };
 }

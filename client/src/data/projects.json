@@ -603,6 +603,25 @@
     "role": "프로젝트 매니저 (PM)"
   },
   {
+    "id": "embediz2",
+    "number": "04",
+    "category": "Embedded & Hardware Security",
+    "title": "Embediz 2차 · 홈캠 보안 연구",
+    "titleEn": "Embediz II · Home camera security",
+    "description": "Secure Boot가 적용된 홈캠의 펌웨어와 하드웨어를 각각 연구합니다.",
+    "descriptionEn": "We study the firmware and hardware of home cameras with Secure Boot in two separate projects.",
+    "tags": [
+      "Secure Boot",
+      "Firmware",
+      "Hardware",
+      "AI"
+    ],
+    "links": {
+      "site": "https://fev20.github.io/Embediz/projects/secure-boot/"
+    },
+    "files": []
+  },
+  {
     "id": "vice-president",
     "number": "01",
     "category": "Leadership & Community",

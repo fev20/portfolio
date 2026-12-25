@@ -196,6 +196,13 @@
           "en": "Project research notes"
         },
         "href": "https://fev20.github.io/Embediz/notes/"
+      },
+      {
+        "label": {
+          "ko": "Embediz 2차 연구 주제와 일정",
+          "en": "Embediz II research topics and dates"
+        },
+        "href": "https://fev20.github.io/Embediz/projects/secure-boot/"
       }
     ],
     "period": {
@@ -295,8 +302,8 @@
       "en": "I served as project manager for the home camera DOOM project. The Embediz team analyzed and modified the firmware, ported DOOM, and demonstrated the browser display and controls."
     },
     "limitation": {
-      "ko": "시연이 다루는 범위는 해당 홈캠에서의 게임 실행과 브라우저 입출력입니다. Secure Boot 연구는 이후 과제로 소개돼 있습니다.",
-      "en": "The demonstration covers the game running on this camera and exchanging display output and input with the browser. The team lists Secure Boot research as follow-up work."
+      "ko": "시연이 다루는 범위는 해당 홈캠에서의 게임 실행과 브라우저 입출력입니다. 2차 프로젝트에서는 홈캠의 펌웨어와 하드웨어 보안을 연구합니다.",
+      "en": "The demo covers the game running on the camera with display and controls in a browser. Embediz II focuses on firmware and hardware security."
     },
     "links": [
       {
@@ -326,9 +333,65 @@
           "en": "Team members and project roles"
         },
         "href": "https://fev20.github.io/Embediz/members/"
+      },
+      {
+        "label": {
+          "ko": "Embediz 2차 연구 주제와 일정",
+          "en": "Embediz II research topics and dates"
+        },
+        "href": "https://fev20.github.io/Embediz/projects/secure-boot/"
       }
     ],
     "demoId": "embedded-doom-port"
+  },
+  {
+    "id": "embediz2",
+    "category": "hardware",
+    "tags": [
+      "Secure Boot",
+      "Firmware",
+      "Hardware",
+      "AI"
+    ],
+    "topics": [
+      {
+        "title": {
+          "ko": "펌웨어 연구",
+          "en": "Firmware research"
+        },
+        "period": {
+          "ko": "2027년 1월 1일~31일",
+          "en": "January 1–31, 2027"
+        },
+        "summary": {
+          "ko": "홈캠 펌웨어 분석에서 인간 주도 연구와 AI 주도 연구의 과정과 결과를 비교합니다.",
+          "en": "We compare the methods and findings of human-led and AI-led firmware research."
+        }
+      },
+      {
+        "title": {
+          "ko": "하드웨어 연구",
+          "en": "Hardware research"
+        },
+        "period": {
+          "ko": "일정 미정",
+          "en": "Dates to be announced"
+        },
+        "summary": {
+          "ko": "홈캠의 하드웨어 구조와 보안 특성을 분석합니다.",
+          "en": "We examine the hardware design of a home camera and its security properties."
+        }
+      }
+    ],
+    "links": [
+      {
+        "label": {
+          "ko": "연구팀 웹사이트에서 보기",
+          "en": "View the research plan on the team website"
+        },
+        "href": "https://fev20.github.io/Embediz/projects/secure-boot/"
+      }
+    ]
   },
   {
     "id": "vice-president",
