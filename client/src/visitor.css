@@ -180,11 +180,14 @@ body:has(.site-bar) {
   word-break: keep-all;
   overflow-wrap: anywhere;
 }
-.hero-actions {
+.hero-actions,
+.hero-external-links {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
   gap: 0.7rem 1.5rem;
+}
+.hero-actions {
   margin-top: 1.5rem;
 }
 .visitor-button,

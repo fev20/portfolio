@@ -37,15 +37,23 @@ export default function VisitorHero({ locale }: { locale: Locale }) {
               {en ? "Explore my work" : "대표 작업 보기"}
               <ArrowRight size={17} />
             </a>
-            <a
-              className="visitor-text-link"
-              href={profile.github}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              GitHub
-              <ArrowUpRight size={16} />
-            </a>
+            <div className="hero-external-links">
+              {[
+                { label: "GitHub", href: profile.github },
+                { label: "Google Drive", href: profile.googleDrive },
+              ].map(({ label, href }) => (
+                <a
+                  key={label}
+                  className="visitor-text-link"
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {label}
+                  <ArrowUpRight size={16} />
+                </a>
+              ))}
+            </div>
           </div>
         </div>
         <figure className="hero-portrait">
