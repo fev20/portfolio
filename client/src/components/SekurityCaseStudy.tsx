@@ -1,6 +1,12 @@
 import type { Locale } from "@/lib/visitorLocale";
 
-export default function SekurityCaseStudy({ locale }: { locale: Locale }) {
+export default function SekurityCaseStudy({
+  locale,
+  siteHref,
+}: {
+  locale: Locale;
+  siteHref?: string;
+}) {
   const en = locale === "en";
   const t = (ko: string, english: string) => (en ? english : ko);
   const stages = [
@@ -140,14 +146,16 @@ export default function SekurityCaseStudy({ locale }: { locale: Locale }) {
   ];
   return (
     <div className="detail-body seku-case">
-      <a
-        className="visitor-button primary detail-launch"
-        href="https://wiki.5ation.store"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        {t("실제 서비스 방문하기", "Visit live service")} ↗
-      </a>
+      {siteHref && (
+        <a
+          className="visitor-button primary detail-launch"
+          href={siteHref}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          {t("실제 서비스 방문하기", "Visit live service")} ↗
+        </a>
+      )}
       <p className="seku-note">
         {t(
           "확인 범위 · 2026년 12월 8일 공개 화면과 초기·시험 저장소를 읽어 검토했습니다. 아래에서 ‘코드 확인’은 운영 환경의 동작 보증을 의미하지 않습니다. 기획 의도와 회고는 프로젝트 담당자의 제공 기록에 기반합니다.",
@@ -229,7 +237,7 @@ export default function SekurityCaseStudy({ locale }: { locale: Locale }) {
         <figure className="seku-architecture">
           <div className="seku-node">
             {t("방문자 브라우저", "Visitor browser")}
-            <small>HTTPS · wiki.5ation.store</small>
+            {siteHref && <small>HTTPS · {new URL(siteHref).host}</small>}
           </div>
           <div className="seku-arrow" aria-hidden="true">
             ↓

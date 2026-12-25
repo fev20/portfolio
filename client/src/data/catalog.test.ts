@@ -49,7 +49,7 @@ describe("public portfolio catalog", () => {
       const catalog = getCatalog(locale);
       for (const works of [catalog.homeFeatured, catalog.featured]) {
         expect(works.find(work => work.id === "embediz-research-website")?.siteHref).toBe("https://fev20.github.io/Embediz/");
-        expect(works.find(work => work.id === "sekurity-wiki")?.siteHref).toBe("https://wiki.5ation.store");
+        expect(works.find(work => work.id === "sekurity-wiki")?.siteHref).toBe("https://sekuwiki.pages.dev/");
         expect(works.find(work => work.id === "homecam-doom")?.siteHref).toBeUndefined();
       }
     }

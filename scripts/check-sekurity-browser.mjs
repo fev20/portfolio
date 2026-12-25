@@ -3,6 +3,9 @@ import { createRequire } from "node:module";
 import { mkdir } from "node:fs/promises";
 import path from "node:path";
 import { preview } from "vite";
+import { getCatalog } from "../client/src/data/catalog.mjs";
+const wikiUrl = getCatalog("ko").projects.find(p => p.id === "sekurity-wiki").siteHref;
+assert.ok(wikiUrl);
 const root = path.resolve(import.meta.dirname, "..");
 const { chromium } = createRequire(
   path.join(root, "tools/source-code-atlas/package.json")
@@ -52,8 +55,12 @@ try {
       .screenshot({
         path: path.join(root, `tmp/sekurity-qa/home-${width}.png`),
       });
-    await cards
-      .filter({ hasText: "seKUrity Wiki" })
+    const wikiCard = cards.filter({ hasText: "seKUrity Wiki" });
+    assert.equal(
+      await wikiCard.getByRole("link", { name: "실제 서비스 방문하기" }).getAttribute("href"),
+      wikiUrl
+    );
+    await wikiCard
       .getByRole("link", { name: "프로젝트 자세히 보기" })
       .click();
     await page.waitForURL(origin + "/projects/sekurity-wiki/");
@@ -66,7 +73,7 @@ try {
       await page
         .getByRole("link", { name: "실제 서비스 방문하기" })
         .getAttribute("href"),
-      "https://wiki.5ation.store"
+      wikiUrl
     );
     assert.ok(
       await page.evaluate(
@@ -78,6 +85,11 @@ try {
       fullPage: true,
     });
     await page.goto(origin + "/en/projects/sekurity-wiki/");
+    assert.equal(
+      await page.getByRole("link", { name: "Visit live service" }).getAttribute("href"),
+      wikiUrl
+    );
+    assert.ok((await page.locator(".seku-architecture").innerText()).includes(new URL(wikiUrl).host));
     await page
       .getByRole("heading", { name: "Architecture and technology choices" })
       .waitFor();
