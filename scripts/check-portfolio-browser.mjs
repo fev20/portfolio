@@ -173,15 +173,22 @@ try {
         assert.deepEqual(await actions.evaluateAll(links => links.map(a => a.getAttribute("href"))), [website.href, website.siteHref]);
         await actions.first().click();
         await page.waitForURL(origin + website.href);
-        const panel = page.locator("main #embediz2");
-        await panel.waitFor();
-        assert.equal(await panel.locator("dt").count(), study.topics.length);
-        for (const topic of study.topics) {
-          const row = panel.locator("dl > div").filter({ hasText: topic.title });
-          assert.equal(await row.locator(".research-period").innerText(), topic.period);
-          assert.equal(await row.locator(".research-summary").textContent(), topic.summary);
-        }
+        const detail = page.locator("main");
+        await detail.getByRole("heading", { level: 1, name: website.title, exact: true }).waitFor();
+        assert.equal(await detail.locator(".research-topics, #embediz2").count(), 0);
+        assert.equal(await detail.locator('a[href*="/projects/secure-boot/"]').count(), 0);
+        assert.equal(await detail.locator("a[href='" + website.siteHref + "']").count(), 1);
+        const copy = await detail.innerText();
+        for (const topic of study.topics) assert(!copy.includes(topic.period));
         await checkWidth();
+      }
+      await go(study.href);
+      const topics = page.locator("main .research-topics section");
+      assert.equal(await topics.count(), study.topics.length);
+      for (const topic of study.topics) {
+        const row = topics.filter({ hasText: topic.title });
+        assert.equal(await row.locator("h2 span").innerText(), topic.period);
+        assert.equal(await row.locator("p").textContent(), topic.summary);
       }
     }
     await go("/en/search/?q=RISC");

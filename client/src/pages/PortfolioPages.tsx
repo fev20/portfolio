@@ -26,7 +26,7 @@ import {
 } from "@/lib/visitorLocale";
 import { projectAssetUrl } from "@/lib/projectMedia";
 import NotFound from "./NotFound";
-import ProjectCaseStudy, { RelatedResearch } from "@/components/ProjectCaseStudy";
+import ProjectCaseStudy from "@/components/ProjectCaseStudy";
 
 type Entry = {
   id: string;
@@ -514,8 +514,9 @@ export function ToolDetailPage({ id, locale = currentLocale() }: DetailProps) {
 }
 export function EnglishProjectPage({ id, locale = "en" }: DetailProps) {
   const params = useParams<{ id: string }>(),
-    { projects } = getCatalog(locale),
-    project = projects.find(item => item.id === (id ?? params.id));
+    project = getCatalog(locale).projects.find(
+      item => item.id === (id ?? params.id)
+    );
   if (!project) return <NotFound />;
   return (
     <main className="site-inner visitor-page visitor-detail">
@@ -537,7 +538,6 @@ export function EnglishProjectPage({ id, locale = "en" }: DetailProps) {
             </div>
           ))}
       </dl>
-      <RelatedResearch projectId={project.id} projects={projects} locale={locale} />
       <ProjectCaseStudy project={project} locale={locale} />
       <Sources links={project.links} locale={locale} />
       {project.downloads.length > 0 && (

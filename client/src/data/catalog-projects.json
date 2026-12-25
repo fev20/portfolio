@@ -171,9 +171,10 @@
     "id": "embediz-research-website",
     "category": "web",
     "tags": [
-      "GitHub Pages",
-      "Embedded security",
-      "HTML"
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "GitHub Pages"
     ],
     "links": [
       {
@@ -189,20 +190,6 @@
           "en": "Website source code"
         },
         "href": "https://github.com/fev20/Embediz"
-      },
-      {
-        "label": {
-          "ko": "프로젝트별 연구 기록",
-          "en": "Project research notes"
-        },
-        "href": "https://fev20.github.io/Embediz/notes/"
-      },
-      {
-        "label": {
-          "ko": "연구팀의 홈캠 보안 연구 페이지",
-          "en": "Home camera security on the team website"
-        },
-        "href": "https://fev20.github.io/Embediz/projects/secure-boot/"
       }
     ],
     "period": {
@@ -226,8 +213,8 @@
       "en": "I organized the site around project pages, linked each project to its notes and demonstrations, and gave members and resources their own sections."
     },
     "result": {
-      "ko": "연구팀 사이트를 GitHub Pages에 배포했습니다. 홈에서 DOOM 실기기 시연, 연구 노트, 참여 구성원 소개로 이동할 수 있습니다.",
-      "en": "The site is published on GitHub Pages. Visitors can open the camera demonstration, read the research notes or find the people involved."
+      "ko": "각 프로젝트와 연구 기록을 고유 주소가 있는 정적 HTML 페이지로 만들고, 사이트맵을 생성해 GitHub Pages에 배포했습니다.",
+      "en": "I built static HTML pages with individual URLs for each project and research note, generated a sitemap and deployed the site to GitHub Pages."
     }
   },
   {
